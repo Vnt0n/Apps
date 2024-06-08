@@ -5,7 +5,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $message = htmlspecialchars($_POST['message']);
 
     $to = 'Vnt0n@gmx.com';
-    $subject = 'Nouveau message de votre formulaire de contact';
+    $subject = 'Contact Vnt0n.xyz';
     $body = "Nom: $name\nEmail: $email\n\nMessage:\n$message";
     $headers = "From: $email";
 
