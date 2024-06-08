@@ -72,6 +72,10 @@ h2 {
     background: #0056b3;
 }
 
+#messageContainer {
+    text-align: center;
+}
+
 /* Checkmark styles */
 .checkmark {
     width: 56px;
