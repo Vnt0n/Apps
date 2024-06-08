@@ -79,10 +79,12 @@ h2 {
     justify-content: center;
     align-items: center;
     height: 100%; /* Assurez-vous que le conteneur prend toute la hauteur nécessaire */
+    text-align: center; /* Ajoutez text-align pour centrer le texte à l'intérieur */
 }
 
 .checkmark {
     margin-bottom: 20px; /* Espace entre le checkmark et le texte */
+    display: block;
 }
 
 /* Ajoutez un style pour centrer le texte */
