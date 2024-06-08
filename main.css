@@ -31,10 +31,6 @@ h2 {
     font-size: 24px;
 }
 
-h3 {
-    text-align: center;
-}
-
 .form-group {
     margin-bottom: 20px;
 }
@@ -76,7 +72,21 @@ h3 {
     background: #0056b3;
 }
 
+/* Styles pour centrer le messageContainer */
 #messageContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%; /* Assurez-vous que le conteneur prend toute la hauteur nécessaire */
+}
+
+.checkmark {
+    margin-bottom: 20px; /* Espace entre le checkmark et le texte */
+}
+
+/* Ajoutez un style pour centrer le texte */
+#messageContainer h3 {
     text-align: center;
 }
 
