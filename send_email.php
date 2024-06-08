@@ -8,4 +8,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $subject = 'Contact Vnt0n.xyz';
     $body = "Nom: $name\nEmail: $email\n\nMessage:\n$message";
     $headers = "From: $email";
+
+} else {
+    echo "Méthode non autorisée.";
+}
 ?>
