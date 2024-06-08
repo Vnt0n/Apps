@@ -71,3 +71,12 @@ h2 {
 .form-group button:hover {
     background: #0056b3;
 }
+
+#messageContainer {
+    text-align: center;
+}
+
+.checkmark {
+    font-size: 48px;
+    color: green;
+}
