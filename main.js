@@ -1,8 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("contactForm");
     const messageContainer = document.getElementById("messageContainer");
-    const checkmark = document.querySelector(".checkmark");
-
     form.addEventListener("submit", function (e) {
         e.preventDefault();
 
@@ -17,9 +15,6 @@ document.addEventListener("DOMContentLoaded", function () {
             if (data.includes("Merci pour votre message")) {
                 form.style.display = "none";
                 messageContainer.style.display = "block";
-                setTimeout(() => {
-                    checkmark.classList.add("animate");
-                }, 100); // Slight delay to ensure the display change takes effect
             } else {
                 alert("Erreur lors de l'envoi du message. Veuillez réessayer plus tard.");
             }
