@@ -10,7 +10,6 @@ body {
 }
 
 h1 {
-    margin-bottom: 25px;
     font-size: 36px;
 }
 
@@ -22,7 +21,6 @@ h1 {
     max-width: 400px;
     width: 100%;
     box-sizing: border-box;
-    margin-bottom: 300px;
 }
 
 h2 {
@@ -49,6 +47,7 @@ h2 {
     border-radius: 4px;
     box-sizing: border-box;
     font-size: 16px;
+    font-family: Arial, sans-serif;
 }
 
 .form-group textarea {
@@ -70,16 +69,6 @@ h2 {
 
 .form-group button:hover {
     background: #0056b3;
-}
-
-/* Styles pour centrer le messageContainer */
-#messageContainer {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100%; /* Assurez-vous que le conteneur prend toute la hauteur nécessaire */
-    text-align: center; /* Ajoutez text-align pour centrer le texte à l'intérieur */
 }
 
 .checkmark {
