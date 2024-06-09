@@ -89,14 +89,17 @@ h2 {
 
 .dart-club-icon {
     width: 95px;
+    height: auto; /* Assurez-vous que la hauteur s'adapte proportionnellement */
     margin-top: 50px;
     margin-bottom: 15px;
 }
 
 .app-store-badge {
     width: 130px;
+    height: auto; /* Assurez-vous que la hauteur s'adapte proportionnellement */
     margin-bottom: 50px;
 }
+
 
 /* Checkmark */
 
