@@ -72,16 +72,14 @@ h2 {
 }
 
 .checkmark {
-    margin-bottom: 20px; /* Espace entre le checkmark et le texte */
+    margin-bottom: 20px;
     display: block;
 }
 
-/* Ajoutez un style pour centrer le texte */
 #messageContainer h3 {
     text-align: center;
 }
 
-/* Checkmark styles */
 .checkmark {
     width: 56px;
     height: 56px;
@@ -138,5 +136,41 @@ h2 {
 @keyframes fill {
     100% {
         box-shadow: inset 0px 0px 0px 30px #7ac142;
+    }
+}
+
+/* Responsive styles */
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .form-group button {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .checkmark {
+        width: 48px;
+        height: 48px;
     }
 }
