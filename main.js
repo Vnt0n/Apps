@@ -6,7 +6,7 @@ form.addEventListener("submit", function(e) {
     e.preventDefault();
 
     grecaptcha.ready(function() {
-        grecaptcha.execute('YOUR_SITE_KEY', {action: 'contact'}).then(function(token) {
+        grecaptcha.execute('6LdmQBcqAAAAAKCdJxM-g0_UHjrTHe0zmzs5mY0u', {action: 'contact'}).then(function(token) {
             // Ajouter le token reCAPTCHA au formulaire
             document.getElementById('recaptchaResponse').value = token;
 
