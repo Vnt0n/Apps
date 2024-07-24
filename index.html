@@ -8,7 +8,6 @@
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/main.css">
-    <script src="https://www.google.com/recaptcha/enterprise.js?render=6LdmQBcqAAAAAKCdJxM-g0_UHjrTHe0zmzs5mY0u"></script>
     <script src="/main.js" defer></script>
 </head>
 
@@ -58,17 +57,6 @@
     <a href="https://apps.apple.com" target="_blank">
         <img src="/images/Download_on_the_App_Store_Badge_US.png" alt="Download Dart Club on the App Store" class="app-store-badge">
     </a>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            grecaptcha.ready(function() {
-                grecaptcha.execute('6LdmQBcqAAAAAKCdJxM-g0_UHjrTHe0zmzs5mY0u', { action: 'contact' }).then(function(token) {
-                    var recaptchaResponse = document.getElementById('recaptchaResponse');
-                    recaptchaResponse.value = token;
-                });
-            });
-        });
-    </script>
 </body>
 
 </html>
