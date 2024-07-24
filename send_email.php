@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (mail($recipient, $subject, $email_body, "From: $email")) {
                 echo "Thank you for your message!";
             } else {
-                echo "Please confirm you are human by clicking on the reCATCHA.";
+                echo "Something went wrong. Try again.";
             }
         } else {
             $errors = $resp->getErrorCodes();
@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             var_dump($errors);
         }
     } else {
-        echo "Invalid form datas";
+        echo "Invalid form datas.";
     }
 } else {
     echo "Error";

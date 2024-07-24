@@ -19,11 +19,11 @@ form.addEventListener('submit', function (event) {
                 checkmark.classList.add("animate");
             }, 100);
         } else {
-            alert("Error. Try again.");
+            alert("Please confirm you are human by clicking on the reCATCHA.");
         }
     })
     .catch(error => {
         console.error('Erreur:', error);
-        alert("Please confirm you are human by clicking on the reCATCHA");
+        alert("Something went wrong. Try again.");
     });
 });
