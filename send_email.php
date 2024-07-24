@@ -5,9 +5,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $subject = 'Nouveau message du formulaire de contact';
 
     // Filtrage des données POST
-    $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_STRING);
-    $email = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
-    $message = filter_input(INPUT_POST, 'message', FILTER_SANITIZE_STRING);
+    $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_SPECIAL_CHARS);
+    $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
+    $message = filter_input(INPUT_POST, 'message', FILTER_SANITIZE_SPECIAL_CHARS);
 
     // Validation du token CSRF
     session_start();
@@ -15,16 +15,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die('Token CSRF invalide');
     }
 
-    // Construction du corps de l'email
-    $email_body = "Nom: $name\n";
-    $email_body .= "Email: $email\n";
-    $email_body .= "Message:\n$message\n";
+    // Vérification des données
+    if ($name && $email && $message) {
+        // Construction du corps de l'email
+        $email_body = "Nom: $name\n";
+        $email_body .= "Email: $email\n";
+        $email_body .= "Message:\n$message\n";
 
-    // Envoi de l'email
-    if (mail($recipient, $subject, $email_body, "From: $email")) {
-        echo "Merci pour votre message";
+        // Envoi de l'email
+        if (mail($recipient, $subject, $email_body, "From: $email")) {
+            echo "Merci pour votre message";
+        } else {
+            echo "Erreur lors de l'envoi du message";
+        }
     } else {
-        echo "Erreur lors de l'envoi du message";
+        echo "Données du formulaire invalides";
     }
 } else {
     echo "Méthode de requête non autorisée";
