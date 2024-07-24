@@ -9,12 +9,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
     $message = filter_input(INPUT_POST, 'message', FILTER_SANITIZE_SPECIAL_CHARS);
 
-    // Validation du token CSRF
-    session_start();
-    if (!hash_equals($_SESSION['csrf_token'], $_POST['csrf_token'])) {
-        die('Token CSRF invalide');
-    }
-
     // Vérification des données
     if ($name && $email && $message) {
         // Construction du corps de l'email
