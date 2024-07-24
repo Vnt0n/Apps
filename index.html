@@ -9,6 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/main.css">
     <script src="/main.js" defer></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 
 <body>
@@ -37,8 +38,10 @@
                 <label for="message">Message</label>
                 <textarea id="message" name="message" required autocomplete="off"></textarea>
             </div>
+            <div class="g-recaptcha" data-sitekey="6LducBcqAAAAAG1LdAd7d_M5RwQsQW2oCXvb6vrk"></div>
+            <br/>
             <div class="form-group">
-                <button type="submit">OK</button>
+                <button type="submit" name="ok">OK</button>
             </div>
         </form>
         <div id="messageContainer" style="display: none; text-align: center;">

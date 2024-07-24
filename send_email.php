@@ -1,4 +1,20 @@
 <?php
+
+require_once 'autoload.php';
+
+if (isset($_POST['ok'])) {
+    $recaptcha = new \ReCaptcha\ReCaptcha("6LducBcqAAAAAJ-Lz5K3Q-psYin79lL370UNHiAB");
+    $gRecaptchaResponse = $_POST['g-recaptcha-response'];
+    $resp = $recaptcha->setExpectedHostname('vnton.xyz')
+                      ->verify($gRecaptchaResponse, $remoteIp);
+    if ($resp->isSuccess()) {
+        echo "Success";
+    } else {
+        $errors = $resp->getErrorCodes();
+        var_dump($errors);
+    }
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Configuration
     $recipient = 'Vnt0n@gmx.com'; // Remplacez par votre adresse email
