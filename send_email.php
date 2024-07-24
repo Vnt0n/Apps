@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (mail($recipient, $subject, $email_body, "From: $email")) {
                 echo "Thank you for your message!";
             } else {
-                echo "Error. Try again.";
+                echo "Please confirm you are human by clicking on the reCATCHA.";
             }
         } else {
             $errors = $resp->getErrorCodes();
