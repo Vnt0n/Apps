@@ -1,7 +1,7 @@
 <?php
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Configuration
-    $recipient = 'your_email@example.com'; // Remplacez par votre adresse email
+    $recipient = 'Vnt0n@gmx.com'; // Remplacez par votre adresse email
     $subject = 'Nouveau message du formulaire de contact';
 
     // Filtrage des données POST
