@@ -2,19 +2,6 @@
 
 require_once 'autoload.php';
 
-if (isset($_POST['ok'])) {
-    $recaptcha = new \ReCaptcha\ReCaptcha("6LducBcqAAAAAJ-Lz5K3Q-psYin79lL370UNHiAB");
-    $gRecaptchaResponse = $_POST['g-recaptcha-response'];
-    $resp = $recaptcha->setExpectedHostname('vnton.xyz')
-                      ->verify($gRecaptchaResponse, $remoteIp);
-    if ($resp->isSuccess()) {
-        echo "Success";
-    } else {
-        $errors = $resp->getErrorCodes();
-        var_dump($errors);
-    }
-}
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Configuration
     $recipient = 'Vnt0n@gmx.com'; // Remplacez par votre adresse email
@@ -27,16 +14,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Vérification des données
     if ($name && $email && $message) {
-        // Construction du corps de l'email
-        $email_body = "Nom: $name\n";
-        $email_body .= "Email: $email\n";
-        $email_body .= "Message:\n$message\n";
+        // Vérification reCAPTCHA
+        $recaptcha = new \ReCaptcha\ReCaptcha("6LducBcqAAAAAJ-Lz5K3Q-psYin79lL370UNHiAB");
+        $gRecaptchaResponse = $_POST['g-recaptcha-response'];
+        $remoteIp = $_SERVER['REMOTE_ADDR']; // Ajout de l'adresse IP de l'utilisateur
+        $resp = $recaptcha->setExpectedHostname('vnton.xyz')
+                          ->verify($gRecaptchaResponse, $remoteIp);
+        if ($resp->isSuccess()) {
+            // Construction du corps de l'email
+            $email_body = "Nom: $name\n";
+            $email_body .= "Email: $email\n";
+            $email_body .= "Message:\n$message\n";
 
-        // Envoi de l'email
-        if (mail($recipient, $subject, $email_body, "From: $email")) {
-            echo "Merci pour votre message";
+            // Envoi de l'email
+            if (mail($recipient, $subject, $email_body, "From: $email")) {
+                echo "Merci pour votre message";
+            } else {
+                echo "Erreur lors de l'envoi du message";
+            }
         } else {
-            echo "Erreur lors de l'envoi du message";
+            $errors = $resp->getErrorCodes();
+            echo "Erreur de reCAPTCHA : ";
+            var_dump($errors);
         }
     } else {
         echo "Données du formulaire invalides";
