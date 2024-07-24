@@ -12,18 +12,18 @@ form.addEventListener('submit', function (event) {
     })
     .then(response => response.text())
     .then(data => {
-        if (data.includes("Merci pour votre message")) {
+        if (data.includes("Thank you for your message!")) {
             form.style.display = "none";
             messageContainer.style.display = "block";
             setTimeout(() => {
                 checkmark.classList.add("animate");
-            }, 100); // Slight delay to ensure the display change takes effect
+            }, 100);
         } else {
-            alert("Erreur lors de l'envoi du message. Veuillez réessayer plus tard.");
+            alert("Error. Try again.");
         }
     })
     .catch(error => {
         console.error('Erreur:', error);
-        alert("Erreur lors de l'envoi du message. Veuillez réessayer plus tard.");
+        alert("Please confirm you are human by clicking on the reCATCHA");
     });
 });
