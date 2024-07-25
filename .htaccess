@@ -1,4 +1,12 @@
 RewriteEngine On
+RewriteBase /
+
+# Rediriger les URLs sans extension .html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^([^/]+)$ $1.html [L]
+RewriteRule ^([^/]+)/?$ $1.html [L]
+
+# Pour les sous-répertoires
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/([^/]+)/?$ $1/$2.html [L]
