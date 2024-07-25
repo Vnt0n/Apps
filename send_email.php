@@ -3,7 +3,7 @@
 require_once 'autoload.php';
 
 // Définir des constantes pour les valeurs réutilisables
-define('RECIPIENT_EMAIL', 'antoine.chosson@gmail.com');
+define('RECIPIENT_EMAIL', 'Vnt0n@gmx.com');
 define('RECAPTCHA_SECRET_KEY', '6LducBcqAAAAAJ-Lz5K3Q-psYin79lL370UNHiAB');
 define('EXPECTED_HOSTNAME', 'vnton.xyz');
 
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (verifyRecaptcha($_POST['g-recaptcha-response'], $_SERVER['REMOTE_ADDR'])) {
 
             // Mettre à jour le sujet de l'email pour inclure le champ "It's about..."
-            $subject = "Nouveau message du formulaire de contact - $topic";
+            $subject = "Nouveau message à propos de : $topic";
 
             // Construire le corps de l'email
             $email_body = "Nom: $name\n";
