@@ -3,7 +3,7 @@
 require_once 'autoload.php';
 
 // Définir des constantes pour les valeurs réutilisables
-define('RECIPIENT_EMAIL', 'Vnt0n@gmx.com');
+define('RECIPIENT_EMAIL', 'antoine.chosson@gmail.com');
 define('RECAPTCHA_SECRET_KEY', '6LducBcqAAAAAJ-Lz5K3Q-psYin79lL370UNHiAB');
 define('EXPECTED_HOSTNAME', 'vnton.xyz');
 
