@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (verifyRecaptcha($_POST['g-recaptcha-response'], $_SERVER['REMOTE_ADDR'])) {
 
             // Mettre à jour le sujet de l'email pour inclure le champ "It's about..."
-            $subject = "Nouveau message à propos de : $topic";
+            $subject = "Nouveau message concernant : $topic";
 
             // Construire le corps de l'email
             $email_body = "Nom: $name\n";
