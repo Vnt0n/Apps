@@ -3,7 +3,7 @@
 require_once 'autoload.php';
 
 // Définir des constantes pour les valeurs réutilisables
-define('RECIPIENT_EMAIL', 'Vnt0n@gmx.com');
+define('RECIPIENT_EMAIL', 'contact@vnton.xyz');
 define('RECAPTCHA_SECRET_KEY', '6LducBcqAAAAAJ-Lz5K3Q-psYin79lL370UNHiAB');
 define('EXPECTED_HOSTNAME', 'vnton.xyz');
 
@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Récupérer les données du formulaire
     $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_SPECIAL_CHARS);
     $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
-    $topic = filter_input(INPUT_POST, 'topic', FILTER_SANITIZE_SPECIAL_CHARS); // Nouveau champ
+    $topic = filter_input(INPUT_POST, 'topic', FILTER_SANITIZE_SPECIAL_CHARS);
     $message = filter_input(INPUT_POST, 'message', FILTER_SANITIZE_SPECIAL_CHARS);
 
     // Vérifier que toutes les données nécessaires sont présentes
