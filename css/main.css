@@ -129,6 +129,10 @@ h2 {
     margin-bottom: 30px;
 }
 
+.donate-button-container-invisible {
+    display: none;
+}
+
 /* Checkmark animation */
 
 .checkmark {
