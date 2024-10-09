@@ -49,7 +49,7 @@ text-align: center;
     margin-left: 15px;
 }
 
-/* Responsive design */
+/* Responsive design - Réorganisation en dessous de 1180px */
 @media (max-width: 1180px) {
     .main-container {
         flex-direction: column;
@@ -58,6 +58,11 @@ text-align: center;
     .left-panel,
     .right-panel {
         padding: 0;
+    }
+
+    /* Changer l'ordre des panels */
+    .right-panel {
+        order: -1; /* Le panneau droit passe au-dessus */
     }
 }
 
