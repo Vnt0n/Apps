@@ -263,6 +263,15 @@ h2 {
 /* Responsive styles */
 
 @media (max-width: 600px) {
+
+    .form-container {
+        width: 100%;
+    }
+
+    .g-recaptcha {
+        margin: 0px;
+    }
+
     /* body {
         padding: 20px 20px 0 20px;
         padding-top: 50px;
@@ -280,8 +289,8 @@ h2 {
 
     h2 {
         font-size: 25px;
-    } */
-/*
+    }
+
     .form-group input,
     .form-group textarea {
         font-size: 14px;
@@ -291,10 +300,10 @@ h2 {
     .form-group button {
         font-size: 14px;
         padding: 10px;
-    } */
+    }
 
     .checkmark {
         width: 48px;
         height: 48px;
-    }
+    } */
 }
