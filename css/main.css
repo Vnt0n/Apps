@@ -4,6 +4,68 @@
     box-sizing: border-box;
 }
 
+/* Conteneur principal */
+.main-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Panneau Gauche */
+.left-panel {
+    flex: 1;
+    padding-right: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.donate-button-container {
+    margin-top: 30px;
+}
+
+.logos-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.ios-app-icon,
+.app-store-badge {
+    margin: 10px;
+    width: 90px;
+    height: auto;
+}
+
+/* Panneau Droite */
+.right-panel {
+    flex: 1;
+    padding-left: 20px;
+}
+
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .left-panel,
+    .right-panel {
+        padding: 0;
+    }
+}
+
 body {
     font-family: Arial, sans-serif;
     display: flex;
@@ -111,7 +173,7 @@ h2 {
     text-align: center;
 }
 
-.dart-club-icon {
+.ios-app-icon {
     width: 95px;
     height: auto;
     margin-top: 50px;
