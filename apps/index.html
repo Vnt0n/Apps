@@ -13,60 +13,87 @@
     </head>
 
     <body>
-        <h1>Vnt0n</h1>
-        <p>You like my work?</p>
-        <p>Share your ❤️ Buy me a ☕</p>
-        <div class="donate-button-container">
-            <form action="https://www.paypal.com/donate" method="post" target="_top">
-                <input type="hidden" name="hosted_button_id" value="75S3323QV6G7Q" />
-                <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
-                <img alt="" border="0" src="https://www.paypal.com/en_FR/i/scr/pixel.gif" width="1" height="1" />
-            </form>
-        </div>
-        <p>or you can write me</p>
-        <div class="container">
-            <h2>Contact</h2>
-            <form id="contactForm" action="send_email.php" method="post">
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" required autocomplete="name">
+        <div class="main-container">
+
+            <!-- Panneau Gauche -->
+            <div class="left-panel">
+
+                <div class="form-container">
+                    <h2>Contact</h2>
+                    <form id="contactForm" action="send_email.php" method="post">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="topic">It's about...</label>
+                            <select id="topic" name="topic" class="styled-select" required>
+                                <option value="" disabled selected>-</option>
+                                <option value="simple-dart-club">Simple Dart Club</option>
+                                <option value="simple-sleep-control">Simple Sleep Control</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required autocomplete="off"></textarea>
+                        </div>
+                        <div class="g-recaptcha" data-sitekey="6LducBcqAAAAAG1LdAd7d_M5RwQsQW2oCXvb6vrk"></div>
+                        <br />
+                        <div class="form-group">
+                            <button type="submit" name="ok">OK</button>
+                        </div>
+                    </form>
+                    <div id="messageContainer" style="display: none; text-align: center;">
+                        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                            <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none" />
+                            <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+                        </svg>
+                        <h3>Email Sent</h3>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required autocomplete="email">
-                </div>
-                <div class="form-group">
-                    <label for="topic">It's about...</label>
-                    <select id="topic" name="topic" class="styled-select" required>
-                        <option value="" disabled selected>-</option>
-                        <option value="simple-dart-club">Simple Dart Club</option>
-                        <option value="other">Other</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" required autocomplete="off"></textarea>
-                </div>
-                <div class="g-recaptcha" data-sitekey="6LducBcqAAAAAG1LdAd7d_M5RwQsQW2oCXvb6vrk"></div>
-                <br/>
-                <div class="form-group">
-                    <button type="submit" name="ok">OK</button>
-                </div>
-            </form>
-            <div id="messageContainer" style="display: none; text-align: center;">
-                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
-                    <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
-                    <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
-                </svg>
-                <h3>Email Sent</h3>
+
             </div>
+
+            <!-- Panneau Droite -->
+            <div class="right-panel">
+
+                <h1>Vnt0n</h1>
+                <p>You like my work?</p>
+                <p>Share your ❤️ Buy me a ☕</p>
+                <div class="donate-button-container">
+                    <form action="https://www.paypal.com/donate" method="post" target="_top">
+                        <input type="hidden" name="hosted_button_id" value="75S3323QV6G7Q" />
+                        <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
+                        <img alt="" border="0" src="https://www.paypal.com/en_FR/i/scr/pixel.gif" width="1" height="1" />
+                    </form>
+                </div>
+                <div class="logos-container">
+                    <div class="dart-club">
+                        <a href="https://github.com/Vnt0n/DartClub" target="_blank">
+                            <img src="/images/Simple-Dart-Club_Icon.png" alt="Dart Club App" class="ios-app-icon">
+                        </a>
+                        <a href="https://apps.apple.com" target="_blank">
+                            <img src="/images/Download_on_the_App_Store_Badge_US.png" alt="Download Dart Club on the App Store" class="app-store-badge">
+                        </a>
+                    </div>
+                    <div class="sleep-control">
+                        <a href="https://github.com/Vnt0n/DartClub" target="_blank">
+                            <img src="/images/Simple-Sleep-Mode_icon.png" alt="Simple Sleep Mode App" class="ios-app-icon">
+                        </a>
+                        <a href="https://apps.apple.com" target="_blank">
+                            <img src="/images/Download_on_the_App_Store_Badge_US.png" alt="Download Dart Club on the App Store" class="app-store-badge">
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
         </div>
-        <a href="https://github.com/Vnt0n/DartClub" target="_blank">
-            <img src="/images/Dart_Club_App_Icon.png" alt="Dart Club App" class="dart-club-icon">
-        </a>
-        <a href="https://apps.apple.com" target="_blank">
-            <img src="/images/Download_on_the_App_Store_Badge_US.png" alt="Download Dart Club on the App Store" class="app-store-badge">
-        </a>
     </body>
 
 </html>
