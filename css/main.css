@@ -48,23 +48,6 @@ text-align: center;
     margin-left: 15px;
 }
 
-/* Responsive design - Réorganisation en dessous de 1180px */
-@media (max-width: 1180px) {
-    .main-container {
-        flex-direction: column;
-    }
-
-    .left-panel,
-    .right-panel {
-        padding: 0;
-    }
-
-    /* Changer l'ordre des panels */
-    .right-panel {
-        order: -1; /* Le panneau droit passe au-dessus */
-    }
-}
-
 body {
     font-family: Arial, sans-serif;
     display: flex;
@@ -260,7 +243,24 @@ h2 {
     }
 }
 
-/* Responsive styles */
+/* Responsive design en dessous de 1180px */
+@media (max-width: 1180px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .left-panel,
+    .right-panel {
+        padding: 0;
+    }
+
+    /* Changer l'ordre des panels */
+    .right-panel {
+        order: -1; /* Le panneau droit passe au-dessus */
+    }
+}
+
+/* Responsive design en dessous de 600px */
 
 @media (max-width: 600px) {
 
@@ -271,39 +271,4 @@ h2 {
     .g-recaptcha {
         margin: 0px;
     }
-
-    /* body {
-        padding: 20px 20px 0 20px;
-        padding-top: 50px;
-    }
-
-    h1 {
-        font-size: 38px;
-        text-align: center;
-        margin-top: 20px;
-    }
-
-    .container {
-        padding: 20px;
-    }
-
-    h2 {
-        font-size: 25px;
-    }
-
-    .form-group input,
-    .form-group textarea {
-        font-size: 14px;
-        padding: 8px;
-    }
-
-    .form-group button {
-        font-size: 14px;
-        padding: 10px;
-    }
-
-    .checkmark {
-        width: 48px;
-        height: 48px;
-    } */
 }
