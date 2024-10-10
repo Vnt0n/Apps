@@ -12,6 +12,7 @@
     width: 100%;
     padding: 20px;
     justify-content: space-between;
+    height: calc(100vh - 50px);
 }
 
 .left-panel, .right-panel {
@@ -49,6 +50,7 @@ text-align: center;
 }
 
 body {
+    height: 100vh;
     font-family: Arial, sans-serif;
     display: flex;
     flex-direction: column;
