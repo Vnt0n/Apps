@@ -16,7 +16,7 @@
 }
 
 .left-panel, .right-panel {
-    padding: 100px;
+    padding: 80px;
 }
 
 .right-panel {
@@ -76,7 +76,7 @@ h1 {
     max-width: 400px;
     width: 115%;
     box-sizing: border-box;
-    margin-top: 20px;
+    margin-top: 10px;
 }
 
 h2 {
