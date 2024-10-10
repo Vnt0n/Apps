@@ -16,26 +16,32 @@
 }
 
 .left-panel, .right-panel {
-    padding: 80px;
+    padding: 7%;
 }
 
 .right-panel {
 text-align: center;
-}
-
-.donate-button-container {
-    margin-top: 30px;
+padding-top: 120px;
 }
 
 .logos-container {
     display: flex;
     margin-top: 30px;
+    justify-content: space-between;
 }
 
 .dart-club, .sleep-control {
     display: flex;
     flex-direction: column;
     align-items: center;
+}
+
+.dart-club {
+    padding-left: 30px;
+}
+
+.sleep-control {
+    padding-right: 30px;
 }
 
 .ios-app-icon,
@@ -64,8 +70,8 @@ body {
 
 h1 {
     font-size: 36px;
-    margin-top: 70px;
-    margin-bottom: 20px;
+    margin-top: 0px;
+    margin-bottom: 40px;
 }
 
 .form-container {
@@ -171,8 +177,12 @@ h2 {
 }
 
 .donate-button-container {
-    margin-top: 30px;
-    margin-bottom: 30px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.paypal-logo {
+    height: 50px;
 }
 
 .donate-button-container-invisible {
