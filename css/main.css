@@ -12,7 +12,7 @@
     width: 100%;
     padding: 20px;
     justify-content: space-between;
-    height: calc(100vh - 50px);
+    height: calc(100vh - 20px);
 }
 
 .left-panel, .right-panel {
@@ -59,7 +59,7 @@ body {
     height: 100vh;
     margin: 0;
     background: #f5f5f5;
-    padding-top: 50px;
+    padding-top: 10px;
 }
 
 h1 {
