@@ -16,7 +16,7 @@
 }
 
 .left-panel, .right-panel {
-    padding: 7%;
+    padding: 70px;
 }
 
 .right-panel {
@@ -27,7 +27,7 @@ padding-top: 120px;
 .logos-container {
     display: flex;
     margin-top: 30px;
-    justify-content: space-between;
+    justify-content: space-around;
 }
 
 .dart-club, .sleep-control {
@@ -269,15 +269,20 @@ h2 {
     /* Changer l'ordre des panels */
     .right-panel {
         order: -1; /* Le panneau droit passe au-dessus */
+        width: 100%;
     }
 
-    .dart-club {
-        padding-left: 125px;
+    .logos-container {
+/* text-align: center; */
+    }
+
+    /* .dart-club {
+        padding-left: 100px;
     }
 
     .sleep-control {
         padding-right: 100px;
-    }
+    } */
 }
 
 /* Responsive design en dessous de 600px */
