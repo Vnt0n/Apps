@@ -270,6 +270,14 @@ h2 {
     .right-panel {
         order: -1; /* Le panneau droit passe au-dessus */
     }
+
+    .dart-club {
+        padding-left: 125px;
+    }
+
+    .sleep-control {
+        padding-right: 100px;
+    }
 }
 
 /* Responsive design en dessous de 600px */
