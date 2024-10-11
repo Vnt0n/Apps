@@ -272,17 +272,9 @@ h2 {
         width: 100%;
     }
 
-    .logos-container {
-/* text-align: center; */
+    .form-container {
+        margin-bottom: 100px;
     }
-
-    /* .dart-club {
-        padding-left: 100px;
-    }
-
-    .sleep-control {
-        padding-right: 100px;
-    } */
 }
 
 /* Responsive design en dessous de 600px */
