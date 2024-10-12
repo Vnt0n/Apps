@@ -291,6 +291,10 @@ h2 {
         width: 100%;
     }
 
+    p {
+        font-size: 16px;
+    }
+
     .g-recaptcha {
         margin: 0px;
     }
