@@ -10,15 +10,3 @@ RewriteRule ^([^/]+)/?$ $1.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.+)/([^/]+)/?$ $1/$2.html [L]
-
-# Rediriger vnton.xyz vers vnton.xyz/apps
-RewriteCond %{HTTP_HOST} ^vnton\.xyz$ [NC]
-RewriteRule ^(.*)$ https://vnton.xyz/apps [R=301,L]
-
-# Rediriger /apps/simple-dart-club vers /apps
-RewriteCond %{HTTP_HOST} ^vnton\.xyz$ [NC]
-RewriteRule ^apps/simple-dart-club/?$ /apps [R=301,L]
-
-# Rediriger /apps/simple-sleep-control vers /apps
-RewriteCond %{HTTP_HOST} ^vnton\.xyz$ [NC]
-RewriteRule ^apps/simple-sleep-control/?$ /apps [R=301,L]
