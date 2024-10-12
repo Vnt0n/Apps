@@ -26,8 +26,9 @@ padding-top: 120px;
 
 .logos-container {
     display: flex;
-    margin-top: 30px;
+    margin-top: 0px;
     justify-content: space-around;
+    margin-bottom: 50px;
 }
 
 .dart-club, .sleep-control {
@@ -173,7 +174,8 @@ h2 {
 .app-store-badge {
     width: 130px;
     height: auto;
-    margin-bottom: 50px;
+    margin-bottom: 10px;
+    font-weight: bold;
 }
 
 .donate-button-container {
