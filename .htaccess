@@ -1,6 +1,10 @@
 RewriteEngine On
 RewriteBase /
 
+# Redirection des URLs spécifiques vers /apps
+RewriteCond %{HTTP_HOST} ^vnton\.xyz$ [NC]
+RewriteRule ^apps/(simple-dart-club|simple-sleep-control)/?$ /apps [L,R=301]
+
 # Rediriger les URLs sans extension .html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
