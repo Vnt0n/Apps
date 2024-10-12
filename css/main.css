@@ -15,6 +15,10 @@
     height: calc(100vh - 20px);
 }
 
+p {
+   font-size: 20px;
+}
+
 .left-panel, .right-panel {
     padding: 70px;
 }
