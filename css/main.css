@@ -4,7 +4,6 @@
     box-sizing: border-box;
 }
 
-/* Conteneur principal */
 .main-container {
     display: flex;
     align-items: center;
@@ -13,58 +12,6 @@
     padding: 20px;
     justify-content: space-between;
     height: calc(100vh - 20px);
-}
-
-p {
-   font-size: 20px;
-}
-
-.left-panel, .right-panel {
-    padding: 70px;
-}
-
-.right-panel {
-text-align: center;
-padding-top: 120px;
-}
-
-.logos-container {
-    display: flex;
-    margin-top: 0px;
-    justify-content: space-around;
-    margin-bottom: 50px;
-}
-
-.dart-club, .sleep-control, .piksy {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-
-.dart-club {
-    padding-left: 30px;
-}
-
-.piksy {
-    padding-right: 30px;
-}
-
-.ios-app-icon,
-.app-store-badge {
-    margin: 10px;
-    width: 90px;
-    height: auto;
-}
-
-.ios-simple-sleep-control-icon {
-    margin-top: 40px;
-    width: 120px;
-    height: auto;
-}
-
-.g-recaptcha {
-    margin-left: 15px;
 }
 
 body {
@@ -86,6 +33,75 @@ h1 {
     margin-bottom: 40px;
 }
 
+h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 24px;
+}
+
+p {
+    font-size: 20px;
+}
+
+.left-panel, .right-panel {
+    padding: 70px;
+}
+
+.right-panel {
+    text-align: center;
+    padding-top: 120px;
+}
+
+.logos-container {
+    display: flex;
+    margin-top: 0px;
+    justify-content: space-between;
+    margin-bottom: 50px;
+}
+
+.dart-club, .sleep-control, .piksy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.app-icon,
+.app-store-badge {
+    margin: 10px;
+    width: 90px;
+    height: auto;
+}
+
+.app-icon {
+    margin-top: 50px;
+    margin-bottom: 15px;
+}
+
+.app-store-badge {
+    width: 130px;
+    height: auto;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* Paypal */
+
+.donate-button-container {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.paypal-logo {
+    height: 50px;
+}
+
+.donate-button-container-invisible {
+    display: none;
+}
+
+/* Formulaire */
+
 .form-container {
     background: #fff;
     padding: 30px;
@@ -95,13 +111,6 @@ h1 {
     width: 115%;
     box-sizing: border-box;
     margin-top: 10px;
-}
-
-h2 {
-    margin-top: 0;
-    margin-bottom: 20px;
-    text-align: center;
-    font-size: 24px;
 }
 
 .form-group {
@@ -175,31 +184,8 @@ h2 {
     text-align: center;
 }
 
-.ios-app-icon {
-    width: 95px;
-    height: auto;
-    margin-top: 50px;
-    margin-bottom: 15px;
-}
-
-.app-store-badge {
-    width: 130px;
-    height: auto;
-    margin-bottom: 10px;
-    font-weight: bold;
-}
-
-.donate-button-container {
-    margin-top: 20px;
-    margin-bottom: 10px;
-}
-
-.paypal-logo {
-    height: 50px;
-}
-
-.donate-button-container-invisible {
-    display: none;
+.g-recaptcha {
+    margin-left: 15px;
 }
 
 /* Checkmark animation */
@@ -268,28 +254,60 @@ h2 {
     }
 }
 
-/* Responsive design en dessous de 1180px */
 @media (max-width: 1180px) {
     .main-container {
         flex-direction: column;
-    }
-
-    .left-panel,
-    .right-panel {
-        padding: 0;
+        align-items: center;
+        height: auto;
     }
 
     .right-panel {
         order: -1;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .logos-container {
+        order: 0;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
         width: 100%;
+        margin: 20px 0;
+    }
+
+    .left-panel {
+        order: 1;
+        padding: 20px;
     }
 
     .form-container {
-        margin-bottom: 30px;
+        width: 100%;
+        max-width: 400px;
     }
+
+    .dart-club, .sleep-control, .piksy {
+        width: auto;
+        min-width: 100px;
+        text-align: center;
+    }
+
+    .app-icon {
+        margin-top: 20px;
+    }
+
 }
+
 @media (max-width: 400px) {
     p {
-        font-size: 26px;
+        font-size: 18px;
+        margin: 5px;
     }
+
+    .form-container {
+        padding: 15px;
+    }
+
 }
