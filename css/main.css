@@ -190,24 +190,6 @@ p {
     margin-left: 15px;
 }
 
-#messageContainer {
-    display: none;
-    text-align: center;
-    /* Centrer verticalement le contenu de confirmation */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-}
-
-/* S'assurer que le formulaire prend l'espace nécessaire */
-#contactForm {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
 /* Checkmark animation */
 
 .checkmark {
