@@ -1,92 +1,120 @@
 <?php
-// Version simplifiée sans autoload.php pour identifier le problème
-ini_set('display_errors', 0); // Désactiver l'affichage des erreurs en production
-error_reporting(E_ALL);
+// Configuration - Remplacez par vos vraies informations
+$to_email = "antoine.chosson@gmail.com"; // Votre adresse email
+$from_name = "Contact Vnt0n Website";
 
-// Fonction de log personnalisée
-function writeLog($message) {
-    $log = date('Y-m-d H:i:s') . " - " . $message . "\n";
-    file_put_contents('debug.log', $log, FILE_APPEND | LOCK_EX);
+// Headers pour éviter les problèmes d'encodage
+header('Content-Type: text/html; charset=UTF-8');
+
+// Vérifier que la requête est en POST
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
+    http_response_code(405);
+    die("Méthode non autorisée");
 }
 
+// Fonction pour nettoyer les données d'entrée
+function clean_input($data) {
+    $data = trim($data);
+    $data = stripslashes($data);
+    $data = htmlspecialchars($data);
+    return $data;
+}
+
+// Récupérer et valider les données du formulaire
+$name = isset($_POST['name']) ? clean_input($_POST['name']) : '';
+$email = isset($_POST['email']) ? clean_input($_POST['email']) : '';
+$topic = isset($_POST['topic']) ? clean_input($_POST['topic']) : '';
+$message = isset($_POST['message']) ? clean_input($_POST['message']) : '';
+
+// Validation des champs requis
+$errors = [];
+
+if (empty($name)) {
+    $errors[] = "Le nom est requis";
+}
+
+if (empty($email)) {
+    $errors[] = "L'email est requis";
+} elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors[] = "Format d'email invalide";
+}
+
+if (empty($topic)) {
+    $errors[] = "Le sujet est requis";
+}
+
+if (empty($message)) {
+    $errors[] = "Le message est requis";
+}
+
+// Si il y a des erreurs, les retourner
+if (!empty($errors)) {
+    http_response_code(400);
+    echo "Erreurs de validation: " . implode(", ", $errors);
+    exit;
+}
+
+// Mapper les topics pour un affichage plus lisible
+$topic_labels = [
+    'simple-dart-club' => 'Simple Dart Club',
+    'simple-sleep-control' => 'Simple Sleep Control',
+    'piksy' => 'Piksy',
+    'other' => 'Autre'
+];
+
+$topic_display = isset($topic_labels[$topic]) ? $topic_labels[$topic] : $topic;
+
+// Préparer l'email
+$subject = "Contact Vnt0n - " . $topic_display;
+
+$email_body = "
+Nouveau message depuis le site Vnt0n
+
+Nom: $name
+Email: $email
+Sujet: $topic_display
+
+Message:
+$message
+
+---
+Envoyé depuis le formulaire de contact du site Vnt0n
+Date: " . date('Y-m-d H:i:s') . "
+IP: " . $_SERVER['REMOTE_ADDR'] . "
+";
+
+// Headers pour l'email
+$headers = [
+    'From: ' . $from_name . ' <noreply@' . $_SERVER['HTTP_HOST'] . '>',
+    'Reply-To: ' . $email,
+    'X-Mailer: PHP/' . phpversion(),
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8'
+];
+
+// Tentative d'envoi de l'email
 try {
-    writeLog("Début du script send_email.php");
+    $mail_sent = mail($to_email, $subject, $email_body, implode("\r\n", $headers));
 
-    // Vérifier la méthode HTTP
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        writeLog("Méthode HTTP non POST: " . $_SERVER['REQUEST_METHOD']);
-        echo "Error";
-        exit;
-    }
+    if ($mail_sent) {
+        // Message de succès que le JavaScript attend
+        echo "Thank you for your message! Nous vous répondrons bientôt.";
 
-    writeLog("Méthode POST confirmée");
+        // Log optionnel pour le debug (créer le dossier logs/ si nécessaire)
+        /*
+        $log_entry = date('Y-m-d H:i:s') . " - Message envoyé de $email ($name) - Sujet: $topic_display\n";
+        file_put_contents('logs/contact.log', $log_entry, FILE_APPEND | LOCK_EX);
+        */
 
-    // Récupérer et valider les données
-    $name = isset($_POST['name']) ? trim($_POST['name']) : '';
-    $email = isset($_POST['email']) ? trim($_POST['email']) : '';
-    $topic = isset($_POST['topic']) ? trim($_POST['topic']) : '';
-    $message = isset($_POST['message']) ? trim($_POST['message']) : '';
-
-    writeLog("Données reçues - Name: $name, Email: $email, Topic: $topic");
-
-    // Validation simple
-    if (empty($name) || empty($email) || empty($topic) || empty($message) || $topic === '-') {
-        writeLog("Validation échouée - données manquantes");
-        echo "Invalid form data.";
-        exit;
-    }
-
-    // Validation email
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        writeLog("Email invalide: $email");
-        echo "Invalid email address.";
-        exit;
-    }
-
-    writeLog("Validation réussie");
-
-    // Préparer l'email
-    $to = 'contact@vnton.xyz';
-    $subject = "Nouveau message concernant $topic";
-
-    $email_body = "Nom: $name\n";
-    $email_body .= "Email: $email\n";
-    $email_body .= "Sujet: $topic\n";
-    $email_body .= "Message:\n$message\n";
-    $email_body .= "\n---\n";
-    $email_body .= "IP: " . ($_SERVER['REMOTE_ADDR'] ?? 'Unknown') . "\n";
-    $email_body .= "Date: " . date('Y-m-d H:i:s') . "\n";
-
-    // En-têtes basiques
-    $headers = "From: contact@vnton.xyz\r\n";
-    $headers .= "Reply-To: $email\r\n";
-    $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-
-    writeLog("Tentative d'envoi email");
-
-    // Tenter l'envoi
-    if (function_exists('mail')) {
-        $result = mail($to, $subject, $email_body, $headers);
-
-        if ($result) {
-            writeLog("Email envoyé avec succès");
-            echo "Thank you for your message!";
-        } else {
-            writeLog("Échec mail() - pas d'erreur spécifique");
-            echo "Something went wrong. Try again.";
-        }
     } else {
-        writeLog("Fonction mail() non disponible");
-        echo "Mail function not available.";
+        throw new Exception("Échec de l'envoi de l'email");
     }
 
 } catch (Exception $e) {
-    writeLog("Exception capturée: " . $e->getMessage());
-    echo "Something went wrong. Try again.";
-} catch (Error $e) {
-    writeLog("Erreur fatale: " . $e->getMessage());
-    echo "Something went wrong. Try again.";
-}
+    http_response_code(500);
+    echo "Erreur lors de l'envoi du message: " . $e->getMessage();
 
-writeLog("Fin du script");
+    // Log de l'erreur
+    error_log("Erreur envoi email contact: " . $e->getMessage() . " - Data: " . json_encode($_POST));
+}
 ?>
