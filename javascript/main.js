@@ -59,9 +59,9 @@ form.addEventListener('submit', function (event) {
         submitButton.disabled = false;
 
         if (responseData.ok && responseData.text.includes("Thank you for your message!")) {
-            // Succès
+            // Succès - Modification pour maintenir la mise en page stable
             form.style.display = "none";
-            messageContainer.style.display = "block";
+            messageContainer.style.display = "flex"; // Changé de "block" à "flex"
 
             // Réinitialiser le captcha
             grecaptcha.reset();
