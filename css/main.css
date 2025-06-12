@@ -306,11 +306,6 @@ p {
         padding: 20px;
     }
 
-    .form-container, #messageContainer {
-        width: 100%;
-        max-width: 400px;
-    }
-
     .dart-club, .sleep-control, .piksy {
         width: auto;
         min-width: 100px;
