@@ -27,20 +27,25 @@ form.addEventListener('submit', function (event) {
         console.log('Statut de la réponse:', response.status);
         console.log('Headers de la réponse:', response.headers);
 
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        return response.text();
+        // IMPORTANT: Lire la réponse même si status 500
+        return response.text().then(text => {
+            return {
+                status: response.status,
+                ok: response.ok,
+                text: text
+            };
+        });
     })
-    .then(data => {
-        console.log('Réponse du serveur:', data);
+    .then(responseData => {
+        console.log('Réponse complète du serveur:', responseData.text);
+        console.log('Status:', responseData.status);
 
         // Réinitialiser le bouton
         submitButton.textContent = originalText;
         submitButton.disabled = false;
 
-        if (data.includes("Thank you for your message!")) {
+        if (responseData.ok && responseData.text.includes("Thank you for your message!")) {
+            // Succès
             form.style.display = "none";
             messageContainer.style.display = "block";
             setTimeout(() => {
@@ -49,23 +54,32 @@ form.addEventListener('submit', function (event) {
                 }
             }, 100);
         } else {
-            // Pour le debug - afficher la réponse complète
-            console.error('Réponse inattendue du serveur:', data);
+            // Erreur - afficher la réponse complète pour debug
+            console.error('Erreur serveur:', responseData.text);
 
-            // Créer un élément pour afficher l'erreur
+            // Créer un élément pour afficher l'erreur complète
             const errorDiv = document.createElement('div');
-            errorDiv.style.cssText = 'background: #ffebee; border: 1px solid #f44336; padding: 10px; margin: 10px 0; border-radius: 4px; color: #c62828;';
-            errorDiv.innerHTML = `<strong>Erreur:</strong> ${data}`;
+            errorDiv.style.cssText = 'background: #ffebee; border: 1px solid #f44336; padding: 10px; margin: 10px 0; border-radius: 4px; color: #c62828; max-height: 300px; overflow-y: auto; font-family: monospace; font-size: 12px; white-space: pre-wrap;';
+            errorDiv.innerHTML = `<strong>Erreur serveur (Status ${responseData.status}):</strong><br>${responseData.text}`;
+
+            // Supprimer l'ancienne erreur si elle existe
+            const oldError = form.parentNode.querySelector('.server-error');
+            if (oldError) {
+                oldError.remove();
+            }
+
+            // Ajouter la classe pour pouvoir la supprimer plus tard
+            errorDiv.classList.add('server-error');
 
             // Insérer l'erreur après le formulaire
             form.parentNode.insertBefore(errorDiv, form.nextSibling);
 
-            // Aussi afficher dans une alerte pour plus de visibilité
-            alert("Erreur du serveur: " + data);
+            // Aussi afficher une alerte plus courte
+            alert(`Erreur serveur (${responseData.status}). Voir les détails sous le formulaire et dans la console.`);
         }
     })
     .catch(error => {
-        console.error('Erreur détaillée:', error);
+        console.error('Erreur de connexion:', error);
 
         // Réinitialiser le bouton
         submitButton.textContent = originalText;
@@ -88,5 +102,6 @@ function testConnection() {
         });
 }
 
-// Lancer le test au chargement de la page (optionnel)
-// testConnection();
+// Test automatique au chargement pour vérifier que PHP fonctionne
+console.log('Test de connectivité PHP...');
+testConnection();
