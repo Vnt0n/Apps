@@ -307,7 +307,12 @@ p {
         padding: 20px;
     }
 
-    .form-container, #messageContainer {
+#messageContainer {
+    width: 200%;
+            max-width: 400px;
+}
+
+    .form-container {
         width: 100%;
         max-width: 400px;
     }
