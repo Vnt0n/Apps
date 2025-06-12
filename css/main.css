@@ -191,14 +191,16 @@ p {
 }
 
 #messageContainer {
-    display: none;
-    text-align: center;
-    /* Centrer verticalement le contenu de confirmation */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 115%;
+    box-sizing: border-box;
+    margin-top: 10px;
+    min-height: 613px;
+    min-width: 340px;
 }
 
 /* S'assurer que le formulaire prend l'espace nécessaire */
