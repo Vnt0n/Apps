@@ -192,7 +192,6 @@ p {
 }
 
 #messageContainer {
-    display: none;
     padding: 30px;
     border-radius: 10px;
     box-sizing: border-box;
@@ -307,12 +306,7 @@ p {
         padding: 20px;
     }
 
-#messageContainer {
-    width: 200%;
-            max-width: 400px;
-}
-
-    .form-container {
+    .form-container, #messageContainer {
         width: 100%;
         max-width: 400px;
     }
