@@ -1,32 +1,19 @@
 <?php
-// Version debug avec affichage des erreurs
-
-// ACTIVER L'AFFICHAGE DES ERREURS POUR DEBUG
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+// Version avec validation reCAPTCHA
 
 // Headers pour éviter les problèmes d'encodage
 header('Content-Type: text/html; charset=UTF-8');
 
-echo "<!-- Debug: Script démarré -->\n";
-
 try {
-    echo "<!-- Debug: Début du try -->\n";
-
     // Vérifier que la requête est en POST
     if ($_SERVER["REQUEST_METHOD"] != "POST") {
-        echo "<!-- Debug: Pas de POST -->\n";
-        throw new Exception("Méthode non autorisée: " . $_SERVER["REQUEST_METHOD"]);
+        throw new Exception("Méthode non autorisée");
     }
 
-    echo "<!-- Debug: POST détecté -->\n";
-
-    // Configuration - CHANGEZ CET EMAIL PAR LE VÔTRE
+    // Configuration - CHANGEZ CET EMAIL ET LA CLÉ SECRÈTE
     $to_email = "antoine.chosson@gmail.com"; // Remplacez par votre email
+    $recaptcha_secret_key = "6LducBcqAAAAAJ-Lz5K3Q-psYin79lL370UNHiAB"; // Remplacez par votre clé secrète reCAPTCHA
     $from_name = "Contact Vnt0n Website";
-
-    echo "<!-- Debug: Configuration OK -->\n";
 
     // Fonction pour nettoyer les données d'entrée
     function clean_input($data) {
@@ -36,15 +23,12 @@ try {
         return $data;
     }
 
-    echo "<!-- Debug: Fonction clean_input définie -->\n";
-
     // Récupérer et valider les données du formulaire
     $name = isset($_POST['name']) ? clean_input($_POST['name']) : '';
     $email = isset($_POST['email']) ? clean_input($_POST['email']) : '';
     $topic = isset($_POST['topic']) ? clean_input($_POST['topic']) : '';
     $message = isset($_POST['message']) ? clean_input($_POST['message']) : '';
-
-    echo "<!-- Debug: Données récupérées - name: $name, email: $email, topic: $topic -->\n";
+    $recaptcha_response = isset($_POST['g-recaptcha-response']) ? $_POST['g-recaptcha-response'] : '';
 
     // Validation des champs requis
     $errors = [];
@@ -72,7 +56,41 @@ try {
         $errors[] = "Message trop long";
     }
 
-    echo "<!-- Debug: Validation terminée - erreurs: " . count($errors) . " -->\n";
+    // Validation du reCAPTCHA
+    if (empty($recaptcha_response)) {
+        $errors[] = "Veuillez compléter le captcha";
+    } else {
+        // Vérifier le captcha avec l'API Google
+        $verify_url = "https://www.google.com/recaptcha/api/siteverify";
+        $verify_data = [
+            'secret' => $recaptcha_secret_key,
+            'response' => $recaptcha_response,
+            'remoteip' => $_SERVER['REMOTE_ADDR']
+        ];
+
+        $verify_request = curl_init();
+        curl_setopt($verify_request, CURLOPT_URL, $verify_url);
+        curl_setopt($verify_request, CURLOPT_POST, true);
+        curl_setopt($verify_request, CURLOPT_POSTFIELDS, http_build_query($verify_data));
+        curl_setopt($verify_request, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($verify_request, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($verify_request, CURLOPT_TIMEOUT, 10);
+
+        $verify_response = curl_exec($verify_request);
+
+        if (curl_error($verify_request)) {
+            $errors[] = "Erreur de vérification du captcha: " . curl_error($verify_request);
+        } else {
+            $verify_result = json_decode($verify_response, true);
+
+            if (!$verify_result || !$verify_result['success']) {
+                $errors[] = "Validation du captcha échouée";
+                error_log("reCAPTCHA validation failed: " . json_encode($verify_result));
+            }
+        }
+
+        curl_close($verify_request);
+    }
 
     // Si il y a des erreurs, les retourner
     if (!empty($errors)) {
@@ -89,8 +107,6 @@ try {
     ];
 
     $topic_display = isset($topic_labels[$topic]) ? $topic_labels[$topic] : $topic;
-
-    echo "<!-- Debug: Topic mappé: $topic_display -->\n";
 
     // Préparer l'email
     $subject = "Contact Vnt0n - " . $topic_display;
@@ -109,9 +125,8 @@ Informations techniques:
 Envoyé depuis: " . $_SERVER['HTTP_HOST'] . "
 Date: " . date('Y-m-d H:i:s') . " (UTC)
 IP: " . ($_SERVER['REMOTE_ADDR'] ?? 'N/A') . "
-User Agent: " . ($_SERVER['HTTP_USER_AGENT'] ?? 'N/A');
-
-    echo "<!-- Debug: Email body préparé -->\n";
+User Agent: " . ($_SERVER['HTTP_USER_AGENT'] ?? 'N/A') . "
+Captcha validé: Oui";
 
     // Headers pour l'email (améliorés pour éviter les spams)
     $headers = [
@@ -124,32 +139,27 @@ User Agent: " . ($_SERVER['HTTP_USER_AGENT'] ?? 'N/A');
         'Content-Transfer-Encoding: 8bit'
     ];
 
-    echo "<!-- Debug: Headers préparés -->\n";
-
     // Paramètre supplémentaire pour éviter les problèmes avec certains serveurs
     $additional_parameters = '-f noreply@' . $_SERVER['HTTP_HOST'];
-
-    echo "<!-- Debug: Avant appel mail() -->\n";
 
     // Tentative d'envoi de l'email
     $mail_sent = mail($to_email, $subject, $email_body, implode("\r\n", $headers), $additional_parameters);
 
-    echo "<!-- Debug: Après appel mail() - résultat: " . ($mail_sent ? 'true' : 'false') . " -->\n";
-
     if ($mail_sent) {
-        echo "<!-- Debug: Mail envoyé avec succès -->\n";
+        // Log de succès (optionnel)
+        /*
+        $log_entry = date('Y-m-d H:i:s') . " - Message envoyé de $email ($name) - Sujet: $topic_display - Captcha OK\n";
+        @file_put_contents('logs/contact.log', $log_entry, FILE_APPEND | LOCK_EX);
+        */
 
         // Message de succès que le JavaScript attend
         echo "Thank you for your message! Nous vous répondrons bientôt.";
 
     } else {
-        echo "<!-- Debug: Échec mail() -->\n";
         throw new Exception("Échec de l'envoi de l'email");
     }
 
 } catch (Exception $e) {
-    echo "<!-- Debug: Exception capturée: " . $e->getMessage() . " -->\n";
-
     // Log de l'erreur dans le fichier d'erreur du serveur
     error_log("Erreur envoi email contact vnton.xyz: " . $e->getMessage() . " - Data: " . json_encode($_POST ?? []));
 
@@ -160,6 +170,4 @@ User Agent: " . ($_SERVER['HTTP_USER_AGENT'] ?? 'N/A');
 
     echo "Erreur lors de l'envoi du message: " . $e->getMessage();
 }
-
-echo "<!-- Debug: Fin du script -->\n";
 ?>

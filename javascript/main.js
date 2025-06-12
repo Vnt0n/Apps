@@ -11,7 +11,21 @@ form.addEventListener('submit', function (event) {
     submitButton.textContent = 'Envoi en cours...';
     submitButton.disabled = true;
 
+    // Vérifier le captcha avant d'envoyer
+    const recaptchaResponse = grecaptcha.getResponse();
+    if (!recaptchaResponse) {
+        // Réinitialiser le bouton
+        submitButton.textContent = originalText;
+        submitButton.disabled = false;
+
+        alert('Veuillez compléter le captcha avant d\'envoyer le message.');
+        return;
+    }
+
     const formData = new FormData(form);
+
+    // Ajouter la réponse du captcha aux données
+    formData.append('g-recaptcha-response', recaptchaResponse);
 
     // Log des données envoyées pour debug
     console.log('Données du formulaire:');
@@ -48,6 +62,10 @@ form.addEventListener('submit', function (event) {
             // Succès
             form.style.display = "none";
             messageContainer.style.display = "block";
+
+            // Réinitialiser le captcha
+            grecaptcha.reset();
+
             setTimeout(() => {
                 if (checkmark) {
                     checkmark.classList.add("animate");
@@ -89,19 +107,3 @@ form.addEventListener('submit', function (event) {
         alert(`Erreur de connexion: ${error.message}. Vérifiez la console pour plus de détails.`);
     });
 });
-
-// Fonction de test pour vérifier la connectivité
-function testConnection() {
-    fetch('diagnostic.php')
-        .then(response => response.text())
-        .then(data => {
-            console.log('Test de diagnostic:', data);
-        })
-        .catch(error => {
-            console.error('Erreur de diagnostic:', error);
-        });
-}
-
-// Test automatique au chargement pour vérifier que PHP fonctionne
-console.log('Test de connectivité PHP...');
-testConnection();
