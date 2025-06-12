@@ -112,7 +112,7 @@ p {
     box-sizing: border-box;
     margin-top: 10px;
     min-height: 613px;
-    min-width: 340;
+    min-width: 340px;
 }
 
 .form-group {
