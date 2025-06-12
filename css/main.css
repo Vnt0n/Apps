@@ -110,6 +110,10 @@ p {
     width: 400px;
     box-sizing: border-box;
     margin-top: 10px;
+    /* Hauteur fixe pour maintenir la taille */
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
 }
 
 .form-group {
@@ -189,12 +193,7 @@ p {
 
 #messageContainer {
     display: none;
-    text-align: center;
-    /* Centrer verticalement le contenu de confirmation */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    /* Hérite EXACTEMENT des mêmes styles que .form-container */
     background: #fff;
     padding: 30px;
     border-radius: 10px;
@@ -202,6 +201,12 @@ p {
     width: 400px;
     box-sizing: border-box;
     margin-top: 10px;
+    min-height: 500px;
+    /* Centrage du contenu à l'intérieur */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 /* S'assurer que le formulaire prend l'espace nécessaire */
@@ -306,7 +311,7 @@ p {
         padding: 20px;
     }
 
-    .form-container {
+    .form-container, #messageContainer {
         width: 100%;
         max-width: 400px;
     }
@@ -329,7 +334,7 @@ p {
         margin: 5px;
     }
 
-    .form-container {
+    .form-container, #messageContainer {
         padding: 15px;
     }
 
