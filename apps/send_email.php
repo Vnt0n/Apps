@@ -10,9 +10,9 @@ try {
         throw new Exception("Méthode non autorisée");
     }
 
-    // Configuration - CHANGEZ CET EMAIL ET LA CLÉ SECRÈTE
-    $to_email = "antoine.chosson@gmail.com"; // Remplacez par votre email
-    $recaptcha_secret_key = "6LducBcqAAAAAJ-Lz5K3Q-psYin79lL370UNHiAB"; // Remplacez par votre clé secrète reCAPTCHA
+    // Configuration
+    $to_email = "antoine.chosson@gmail.com";
+    $recaptcha_secret_key = "6LducBcqAAAAAJ-Lz5K3Q-psYin79lL370UNHiAB";
     $from_name = "Contact Vnt0n Website";
 
     // Fonction pour nettoyer les données d'entrée

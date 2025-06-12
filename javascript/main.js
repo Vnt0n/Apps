@@ -104,6 +104,6 @@ form.addEventListener('submit', function (event) {
         submitButton.disabled = false;
 
         // Message d'erreur plus informatif
-        alert(`Erreur de connexion: ${error.message}. Vérifiez la console pour plus de détails.`);
+        alert(`Veuillez cocher le CAPTCHA.`);
     });
 });
