@@ -1,89 +1,92 @@
 <?php
+// Version simplifiée sans autoload.php pour identifier le problème
+ini_set('display_errors', 0); // Désactiver l'affichage des erreurs en production
+error_reporting(E_ALL);
 
-require_once 'autoload.php';
-
-// Définir des constantes pour les valeurs réutilisables
-define('RECIPIENT_EMAIL', 'contact@vnton.xyz');
-define('SENDER_EMAIL', 'contact@vnton.xyz');
-define('EXPECTED_HOSTNAME', 'vnton.xyz');
-
-// Fonction pour logger les erreurs
-function logError($message) {
-    error_log(date('Y-m-d H:i:s') . " - Contact Form Error: " . $message . "\n", 3, "contact_errors.log");
+// Fonction de log personnalisée
+function writeLog($message) {
+    $log = date('Y-m-d H:i:s') . " - " . $message . "\n";
+    file_put_contents('debug.log', $log, FILE_APPEND | LOCK_EX);
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+try {
+    writeLog("Début du script send_email.php");
 
-    // Récupérer les données du formulaire
-    $name = filter_input(INPUT_POST, 'name', FILTER_SANITIZE_SPECIAL_CHARS);
-    $email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
-    $topic = filter_input(INPUT_POST, 'topic', FILTER_SANITIZE_SPECIAL_CHARS);
-    $message = filter_input(INPUT_POST, 'message', FILTER_SANITIZE_SPECIAL_CHARS);
+    // Vérifier la méthode HTTP
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        writeLog("Méthode HTTP non POST: " . $_SERVER['REQUEST_METHOD']);
+        echo "Error";
+        exit;
+    }
 
-    // Log pour debug
-    logError("Tentative d'envoi - Name: $name, Email: $email, Topic: $topic");
+    writeLog("Méthode POST confirmée");
 
-    // Vérifier que toutes les données nécessaires sont présentes
-    if ($name && $email && $message && $topic && $topic !== '-') {
+    // Récupérer et valider les données
+    $name = isset($_POST['name']) ? trim($_POST['name']) : '';
+    $email = isset($_POST['email']) ? trim($_POST['email']) : '';
+    $topic = isset($_POST['topic']) ? trim($_POST['topic']) : '';
+    $message = isset($_POST['message']) ? trim($_POST['message']) : '';
 
-        // Mettre à jour le sujet de l'email pour inclure le champ "It's about..."
-        $subject = "=?UTF-8?B?" . base64_encode("Nouveau message concernant $topic") . "?=";
+    writeLog("Données reçues - Name: $name, Email: $email, Topic: $topic");
 
-        // Construire le corps de l'email
-        $email_body = "Nom: $name\n";
-        $email_body .= "Email: $email\n";
-        $email_body .= "Sujet: $topic\n";
-        $email_body .= "Message:\n$message\n";
-        $email_body .= "\n---\n";
-        $email_body .= "IP: " . $_SERVER['REMOTE_ADDR'] . "\n";
-        $email_body .= "User Agent: " . $_SERVER['HTTP_USER_AGENT'] . "\n";
-        $email_body .= "Date: " . date('Y-m-d H:i:s') . "\n";
+    // Validation simple
+    if (empty($name) || empty($email) || empty($topic) || empty($message) || $topic === '-') {
+        writeLog("Validation échouée - données manquantes");
+        echo "Invalid form data.";
+        exit;
+    }
 
-        // Construire les en-têtes de l'email avec plus d'informations
-        $headers = array();
-        $headers[] = "From: " . SENDER_EMAIL;
-        $headers[] = "Reply-To: $email";
-        $headers[] = "Return-Path: " . SENDER_EMAIL;
-        $headers[] = "X-Mailer: PHP/" . phpversion();
-        $headers[] = "MIME-Version: 1.0";
-        $headers[] = "Content-Type: text/plain; charset=UTF-8";
-        $headers[] = "Content-Transfer-Encoding: 8bit";
-        $headers[] = "X-Priority: 3";
-        $headers[] = "X-MSMail-Priority: Normal";
+    // Validation email
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        writeLog("Email invalide: $email");
+        echo "Invalid email address.";
+        exit;
+    }
 
-        $headers_string = implode("\r\n", $headers);
+    writeLog("Validation réussie");
 
-        // Tenter d'envoyer l'email
-        $mail_sent = mail(RECIPIENT_EMAIL, $subject, $email_body, $headers_string);
+    // Préparer l'email
+    $to = 'contact@vnton.xyz';
+    $subject = "Nouveau message concernant $topic";
 
-        if ($mail_sent) {
-            logError("Email envoyé avec succès à " . RECIPIENT_EMAIL);
+    $email_body = "Nom: $name\n";
+    $email_body .= "Email: $email\n";
+    $email_body .= "Sujet: $topic\n";
+    $email_body .= "Message:\n$message\n";
+    $email_body .= "\n---\n";
+    $email_body .= "IP: " . ($_SERVER['REMOTE_ADDR'] ?? 'Unknown') . "\n";
+    $email_body .= "Date: " . date('Y-m-d H:i:s') . "\n";
+
+    // En-têtes basiques
+    $headers = "From: contact@vnton.xyz\r\n";
+    $headers .= "Reply-To: $email\r\n";
+    $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
+
+    writeLog("Tentative d'envoi email");
+
+    // Tenter l'envoi
+    if (function_exists('mail')) {
+        $result = mail($to, $subject, $email_body, $headers);
+
+        if ($result) {
+            writeLog("Email envoyé avec succès");
             echo "Thank you for your message!";
         } else {
-            logError("Échec de l'envoi d'email via mail()");
-
-            // Tenter d'obtenir plus d'informations sur l'erreur
-            $last_error = error_get_last();
-            if ($last_error) {
-                logError("Dernière erreur PHP: " . print_r($last_error, true));
-            }
-
+            writeLog("Échec mail() - pas d'erreur spécifique");
             echo "Something went wrong. Try again.";
         }
-
     } else {
-        logError("Données de formulaire invalides - Name: $name, Email: $email, Topic: $topic, Message length: " . strlen($message));
-        echo "Invalid form data.";
+        writeLog("Fonction mail() non disponible");
+        echo "Mail function not available.";
     }
-} else {
-    logError("Méthode HTTP non autorisée: " . $_SERVER['REQUEST_METHOD']);
-    echo "Error";
+
+} catch (Exception $e) {
+    writeLog("Exception capturée: " . $e->getMessage());
+    echo "Something went wrong. Try again.";
+} catch (Error $e) {
+    writeLog("Erreur fatale: " . $e->getMessage());
+    echo "Something went wrong. Try again.";
 }
 
-// Test de la configuration mail (à supprimer une fois que ça marche)
-if (isset($_GET['test_mail'])) {
-    $test_result = mail('contact@vnton.xyz', 'Test Email', 'Ceci est un test', 'From: contact@vnton.xyz');
-    echo $test_result ? "Test mail OK" : "Test mail FAILED";
-    logError("Test mail result: " . ($test_result ? "SUCCESS" : "FAILED"));
-}
+writeLog("Fin du script");
 ?>

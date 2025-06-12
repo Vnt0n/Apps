@@ -49,8 +49,19 @@ form.addEventListener('submit', function (event) {
                 }
             }, 100);
         } else {
-            // Afficher la réponse exacte du serveur pour debug
-            alert("Réponse du serveur: " + data);
+            // Pour le debug - afficher la réponse complète
+            console.error('Réponse inattendue du serveur:', data);
+
+            // Créer un élément pour afficher l'erreur
+            const errorDiv = document.createElement('div');
+            errorDiv.style.cssText = 'background: #ffebee; border: 1px solid #f44336; padding: 10px; margin: 10px 0; border-radius: 4px; color: #c62828;';
+            errorDiv.innerHTML = `<strong>Erreur:</strong> ${data}`;
+
+            // Insérer l'erreur après le formulaire
+            form.parentNode.insertBefore(errorDiv, form.nextSibling);
+
+            // Aussi afficher dans une alerte pour plus de visibilité
+            alert("Erreur du serveur: " + data);
         }
     })
     .catch(error => {
