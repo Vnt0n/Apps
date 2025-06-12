@@ -192,15 +192,14 @@ p {
 }
 
 #messageContainer {
-    display: none;
-    /* Hérite EXACTEMENT des mêmes styles que .form-container */
+visibility: hidden;   /* ← Utilisez visibility à la place */
     padding: 30px;
     border-radius: 10px;
     box-sizing: border-box;
     margin-top: 10px;
     margin-bottom: 55px;
     min-height: 500px;
-    /* Centrage du contenu à l'intérieur */
+    width: 400px;         /* ← Ajoutez cette propriété */
     display: flex;
     flex-direction: column;
     justify-content: center;
