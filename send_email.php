@@ -1,16 +1,8 @@
 <?php
-// Version simplifiée sans PHPMailer pour debug
-
-// Activer l'affichage des erreurs pour debug
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+// Version finale utilisant la fonction mail() native
 
 // Headers pour éviter les problèmes d'encodage
 header('Content-Type: text/html; charset=UTF-8');
-
-// Log de début
-error_log("send_email.php: Script démarré");
 
 try {
     // Vérifier que la requête est en POST
@@ -18,8 +10,8 @@ try {
         throw new Exception("Méthode non autorisée");
     }
 
-    // Configuration - CHANGEZ CET EMAIL
-    $to_email = "antoine.chosson@gmail.com"; // Votre email
+    // Configuration - CHANGEZ CET EMAIL PAR LE VÔTRE
+    $to_email = "antoine.chosson@gmail.com"; // Remplacez par votre email
     $from_name = "Contact Vnt0n Website";
 
     // Fonction pour nettoyer les données d'entrée
@@ -35,8 +27,6 @@ try {
     $email = isset($_POST['email']) ? clean_input($_POST['email']) : '';
     $topic = isset($_POST['topic']) ? clean_input($_POST['topic']) : '';
     $message = isset($_POST['message']) ? clean_input($_POST['message']) : '';
-
-    error_log("Données reçues: name=$name, email=$email, topic=$topic");
 
     // Validation des champs requis
     $errors = [];
@@ -59,8 +49,14 @@ try {
         $errors[] = "Le message est requis";
     }
 
+    // Protection anti-spam basique
+    if (strlen($message) > 5000) {
+        $errors[] = "Message trop long";
+    }
+
     // Si il y a des erreurs, les retourner
     if (!empty($errors)) {
+        http_response_code(400);
         throw new Exception("Erreurs de validation: " . implode(", ", $errors));
     }
 
@@ -87,36 +83,52 @@ Message:
 $message
 
 ---
-Envoyé depuis le formulaire de contact du site Vnt0n
-Date: " . date('Y-m-d H:i:s') . "
+Informations techniques:
+Envoyé depuis: " . $_SERVER['HTTP_HOST'] . "
+Date: " . date('Y-m-d H:i:s') . " (UTC)
 IP: " . ($_SERVER['REMOTE_ADDR'] ?? 'N/A') . "
-";
+User Agent: " . ($_SERVER['HTTP_USER_AGENT'] ?? 'N/A');
 
-    // Headers pour l'email
+    // Headers pour l'email (améliorés pour éviter les spams)
     $headers = [
         'From: ' . $from_name . ' <noreply@' . $_SERVER['HTTP_HOST'] . '>',
-        'Reply-To: ' . $email,
+        'Reply-To: ' . $name . ' <' . $email . '>',
         'X-Mailer: PHP/' . phpversion(),
+        'X-Priority: 3',
         'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8'
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: 8bit'
     ];
 
-    error_log("Tentative d'envoi email à: $to_email");
+    // Paramètre supplémentaire pour éviter les problèmes avec certains serveurs
+    $additional_parameters = '-f noreply@' . $_SERVER['HTTP_HOST'];
 
     // Tentative d'envoi de l'email
-    $mail_sent = mail($to_email, $subject, $email_body, implode("\r\n", $headers));
-    
+    $mail_sent = mail($to_email, $subject, $email_body, implode("\r\n", $headers), $additional_parameters);
+
     if ($mail_sent) {
-        error_log("Email envoyé avec succès");
+        // Log de succès (optionnel - créer le dossier logs/ si vous voulez l'activer)
+        /*
+        $log_entry = date('Y-m-d H:i:s') . " - Message envoyé de $email ($name) - Sujet: $topic_display\n";
+        @file_put_contents('logs/contact.log', $log_entry, FILE_APPEND | LOCK_EX);
+        */
+
         // Message de succès que le JavaScript attend
         echo "Thank you for your message! Nous vous répondrons bientôt.";
+
     } else {
-        throw new Exception("Échec de l'envoi de l'email avec la fonction mail()");
+        throw new Exception("Échec de l'envoi de l'email");
     }
-    
+
 } catch (Exception $e) {
-    error_log("Erreur dans send_email.php: " . $e->getMessage());
-    http_response_code(500);
-    echo "Erreur: " . $e->getMessage();
+    // Log de l'erreur dans le fichier d'erreur du serveur
+    error_log("Erreur envoi email contact vnton.xyz: " . $e->getMessage() . " - Data: " . json_encode($_POST ?? []));
+
+    // Retourner une erreur HTTP appropriée
+    if (!headers_sent()) {
+        http_response_code(500);
+    }
+
+    echo "Erreur lors de l'envoi du message: " . $e->getMessage();
 }
 ?>
