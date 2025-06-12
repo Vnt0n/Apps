@@ -198,6 +198,7 @@ p {
     border-radius: 10px;
     box-sizing: border-box;
     margin-top: 10px;
+    margin-bottom: 55px;
     min-height: 500px;
     /* Centrage du contenu à l'intérieur */
     display: flex;
