@@ -18,8 +18,6 @@ form.addEventListener('submit', function (event) {
             setTimeout(() => {
                 checkmark.classList.add("animate");
             }, 100);
-        } else {
-            alert("Please confirm you are human by clicking on the reCATCHA.");
         }
     })
     .catch(error => {
