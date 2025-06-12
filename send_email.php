@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($name && $email && $message && $topic && $topic !== '-') {
 
         // Vérifier le reCAPTCHA
-        if (verifyRecaptcha($_POST['g-recaptcha-response'], $_SERVER['REMOTE_ADDR'])) {
+        //if (verifyRecaptcha($_POST['g-recaptcha-response'], $_SERVER['REMOTE_ADDR'])) { //
 
             // Mettre à jour le sujet de l'email pour inclure le champ "It's about..."
             $subject = "Nouveau message concernant $topic";
@@ -39,10 +39,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 echo "Thank you for your message!";
             } else {
                 echo "Something went wrong. Try again.";
-            }
+            }  /*
         } else {
             echo "reCAPTCHA error.";
-        }
+        }  */
+
     } else {
         echo "Invalid form data.";
     }
@@ -50,13 +51,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     echo "Error";
 }
 
-/**
+/*
  * Vérifie le reCAPTCHA.
  *
  * @param string $gRecaptchaResponse La réponse du reCAPTCHA.
  * @param string $remoteIp L'adresse IP distante.
  * @return bool True si le reCAPTCHA est vérifié, sinon False.
- */
+
 function verifyRecaptcha($gRecaptchaResponse, $remoteIp) {
     $recaptcha = new \ReCaptcha\ReCaptcha(RECAPTCHA_SECRET_KEY);
     $resp = $recaptcha->setExpectedHostname(EXPECTED_HOSTNAME)
@@ -64,3 +65,4 @@ function verifyRecaptcha($gRecaptchaResponse, $remoteIp) {
     return $resp->isSuccess();
 }
 ?>
+ */
