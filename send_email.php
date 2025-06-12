@@ -1,7 +1,38 @@
 <?php
-// Configuration - Remplacez par vos vraies informations
-$to_email = "antoine.chosson@gmail.com"; // Votre adresse email
-$from_name = "Contact Vnt0n Website";
+require_once 'PHPMailer/src/Exception.php';
+require_once 'PHPMailer/src/PHPMailer.php';
+require_once 'PHPMailer/src/SMTP.php';
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
+// =================================
+// CONFIGURATION - À PERSONNALISER
+// =================================
+
+// Votre email de réception
+$to_email = "votre-email@example.com";
+$to_name = "Vnt0n";
+
+// Configuration SMTP - Exemple avec Gmail
+$smtp_host = "smtp.gmail.com";
+$smtp_port = 587;
+$smtp_username = "votre-email-gmail@gmail.com"; // Votre email Gmail
+$smtp_password = "votre-mot-de-passe-app"; // Mot de passe d'application Gmail
+$smtp_secure = PHPMailer::ENCRYPTION_STARTTLS;
+
+// Ou exemple avec un autre provider (OVH, Office365, etc.)
+/*
+$smtp_host = "ssl0.ovh.net"; // Pour OVH
+$smtp_port = 587;
+$smtp_username = "contact@votre-domaine.com";
+$smtp_password = "votre-mot-de-passe";
+$smtp_secure = PHPMailer::ENCRYPTION_STARTTLS;
+*/
+
+// =================================
+// TRAITEMENT DU FORMULAIRE
+// =================================
 
 // Headers pour éviter les problèmes d'encodage
 header('Content-Type: text/html; charset=UTF-8');
@@ -47,6 +78,11 @@ if (empty($message)) {
     $errors[] = "Le message est requis";
 }
 
+// Protection anti-spam basique
+if (strlen($message) > 5000) {
+    $errors[] = "Message trop long";
+}
+
 // Si il y a des erreurs, les retourner
 if (!empty($errors)) {
     http_response_code(400);
@@ -64,11 +100,39 @@ $topic_labels = [
 
 $topic_display = isset($topic_labels[$topic]) ? $topic_labels[$topic] : $topic;
 
-// Préparer l'email
-$subject = "Contact Vnt0n - " . $topic_display;
+// =================================
+// ENVOI DE L'EMAIL AVEC PHPMAILER
+// =================================
 
-$email_body = "
-Nouveau message depuis le site Vnt0n
+try {
+    // Créer une instance PHPMailer
+    $mail = new PHPMailer(true);
+
+    // Configuration SMTP
+    $mail->isSMTP();
+    $mail->Host = $smtp_host;
+    $mail->SMTPAuth = true;
+    $mail->Username = $smtp_username;
+    $mail->Password = $smtp_password;
+    $mail->SMTPSecure = $smtp_secure;
+    $mail->Port = $smtp_port;
+
+    // Configuration de l'encodage
+    $mail->CharSet = 'UTF-8';
+
+    // Pour le debug (à désactiver en production)
+    // $mail->SMTPDebug = SMTP::DEBUG_SERVER;
+
+    // Destinataires
+    $mail->setFrom($smtp_username, 'Contact Vnt0n Website');
+    $mail->addAddress($to_email, $to_name);
+    $mail->addReplyTo($email, $name);
+
+    // Contenu de l'email
+    $mail->isHTML(false); // Email en texte brut
+    $mail->Subject = "Contact Vnt0n - " . $topic_display;
+
+    $email_body = "Nouveau message depuis le site Vnt0n
 
 Nom: $name
 Email: $email
@@ -78,43 +142,30 @@ Message:
 $message
 
 ---
-Envoyé depuis le formulaire de contact du site Vnt0n
+Informations techniques:
 Date: " . date('Y-m-d H:i:s') . "
 IP: " . $_SERVER['REMOTE_ADDR'] . "
-";
+User Agent: " . ($_SERVER['HTTP_USER_AGENT'] ?? 'N/A');
 
-// Headers pour l'email
-$headers = [
-    'From: ' . $from_name . ' <noreply@' . $_SERVER['HTTP_HOST'] . '>',
-    'Reply-To: ' . $email,
-    'X-Mailer: PHP/' . phpversion(),
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8'
-];
+    $mail->Body = $email_body;
 
-// Tentative d'envoi de l'email
-try {
-    $mail_sent = mail($to_email, $subject, $email_body, implode("\r\n", $headers));
+    // Envoi de l'email
+    $mail->send();
 
-    if ($mail_sent) {
-        // Message de succès que le JavaScript attend
-        echo "Thank you for your message! Nous vous répondrons bientôt.";
+    // Message de succès que le JavaScript attend
+    echo "Thank you for your message! Nous vous répondrons bientôt.";
 
-        // Log optionnel pour le debug (créer le dossier logs/ si nécessaire)
-        /*
-        $log_entry = date('Y-m-d H:i:s') . " - Message envoyé de $email ($name) - Sujet: $topic_display\n";
-        file_put_contents('logs/contact.log', $log_entry, FILE_APPEND | LOCK_EX);
-        */
-
-    } else {
-        throw new Exception("Échec de l'envoi de l'email");
-    }
+    // Log optionnel pour le suivi (créer le dossier logs/ si nécessaire)
+    /*
+    $log_entry = date('Y-m-d H:i:s') . " - Message envoyé de $email ($name) - Sujet: $topic_display\n";
+    file_put_contents('logs/contact.log', $log_entry, FILE_APPEND | LOCK_EX);
+    */
 
 } catch (Exception $e) {
     http_response_code(500);
-    echo "Erreur lors de l'envoi du message: " . $e->getMessage();
+    echo "Erreur lors de l'envoi du message. Veuillez réessayer plus tard.";
 
-    // Log de l'erreur
-    error_log("Erreur envoi email contact: " . $e->getMessage() . " - Data: " . json_encode($_POST));
+    // Log de l'erreur détaillée (pour le développeur)
+    error_log("Erreur PHPMailer: " . $mail->ErrorInfo . " - Exception: " . $e->getMessage());
 }
 ?>
