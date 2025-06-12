@@ -11,7 +11,7 @@ use PHPMailer\PHPMailer\Exception;
 // =================================
 
 // Votre email de réception
-$to_email = "votre-email@example.com";
+$to_email = "antoine.chosson@gmail.com";
 $to_name = "Vnt0n";
 
 // Configuration SMTP - Exemple avec Gmail
