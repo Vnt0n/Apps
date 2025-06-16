@@ -326,6 +326,7 @@ p {
 
     .form-container, #messageContainer {
         padding: 15px;
+        width: 340px
     }
 
 }
