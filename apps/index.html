@@ -1,148 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 
-    <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <title>Vnt0n | Apps and stuff |</title>
-        <meta name="description" content="">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="/css/main.css?ver=4.2">
-        <script src="/javascript/main.js" defer></script>
-        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    </head>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vnt0n</title>
+    <link rel="canonical" href="https://vnton.xyz/">
+    <meta http-equiv="refresh" content="0; url=/">
+    <script>window.location.replace('/');</script>
+</head>
 
-    <body>
-        <div class="main-container">
-
-            <!-- Panneau Gauche -->
-            <div class="left-panel">
-
-                <div class="form-container">
-                    <h2>Contact me</h2>
-                    <form id="contactForm" action="send_email.php" method="post">
-
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" name="name" required autocomplete="name">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required autocomplete="email">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="topic">It's about...</label>
-                            <select id="topic" name="topic" class="styled-select" required>
-                                <option value="" disabled selected>-</option>
-                                <option value="simple-dart-club">Simple Dart Club</option>
-                                <option value="simple-sleep-control">Simple Sleep Control</option>
-                                <option value="piksy">Piksy</option>
-                                <option value="simple-tomato">Simple Tomato</option>
-                                <option value="other">Other</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" required autocomplete="off"></textarea>
-                        </div>
-
-                        <div class="g-recaptcha" data-sitekey="6LducBcqAAAAAG1LdAd7d_M5RwQsQW2oCXvb6vrk"></div>
-
-                        <br />
-
-                        <div class="form-group">
-                            <button type="submit" name="ok">OK</button>
-                        </div>
-
-                    </form>
-
-                    <div id="messageContainer" style="display: none; text-align: center;">
-                        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
-                            <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none" />
-                            <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
-                        </svg>
-                        <h3>Email Sent</h3>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Panneau Droite -->
-            <div class="right-panel">
-
-                <p>I'm an independent French developer.</p>
-                <br>
-                <p>I like to make apps really simple to use, without anoying ads and completely free.</p>
-                <br>
-                <p>Check out my other apps:</p>
-
-                <br>
-                <p>My apps are available for a <strong>voluntary contribution.</strong></p>
-                <br>
-                <p>If you value my work, you can donate <strong>a small amount of your choice.</strong></p>
-                <br>
-                <p>Here is a secure link to PayPal. ❤️</p>
-                <div class="paypal-container">
-                    <div class="donate-button-container">
-                        <form action="https://www.paypal.com/donate" method="post" target="_top">
-                            <input type="hidden" name="hosted_button_id" value="75S3323QV6G7Q" />
-                            <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
-                            <img alt="" border="0" src="https://www.paypal.com/en_FR/i/scr/pixel.gif" width="1" height="1" />
-                        </form>
-                    </div>
-                    <img src="/images/PayPal-logo.png" alt="PayPal Logo" class="paypal-logo">
-                </div>
-
-                <div class="logos-container">
-
-                    <div class="dart-club">
-                        <a href="https://apps.apple.com/us/app/simple-dart-club/id6572311881" target="_blank">
-                            <img src="/images/Simple-Dart-Club_Icon.png" alt="Dart Club App" class="app-icon" id="simple-dart-club-icon" title="Simple Dart Club for iOS and iPadOS">
-                        </a>
-                        <a href="https://apps.apple.com/us/app/simple-dart-club/id6572311881" target="_blank">
-                            <img src="/images/Download_on_the_App_Store_Badge_US.png" alt="Download Simple Dart Club on the App Store" class="app-store-badge">
-                        </a>
-                        <p>iOS & iPadOS</p>
-                    </div>
-
-                    <div class="sleep-control">
-                        <a href="https://apps.apple.com/app/simple-sleep-control/id6736709999" target="_blank">
-                            <img src="/images/Simple-Sleep-Mode_icon.png" alt="Simple Sleep Control App" class="app-icon" id="simple-sleep-control-icon" title="Simple Sleep Control for macOS">
-                        </a>
-                        <a href="https://apps.apple.com/app/simple-sleep-control/id6736709999" target="_blank">
-                            <img src="/images/Download_on_the_App_Store_Badge_US.png" alt="Download Simple Sleep Control on the App Store" class="app-store-badge">
-                        </a>
-                        <p>macOS</p>
-                    </div>
-
-                    <div class="piksy">
-                        <a href="https://apps.apple.com/app/piksy/id6741357895" target="_blank">
-                            <img src="/images/Piksy_icon.png" alt="Piksy App" class="app-icon" id="piksy-icon" title="Piksy for macOS">
-                        </a>
-                        <a href="https://apps.apple.com/app/piksy/id6741357895" target="_blank">
-                            <img src="/images/Download_on_the_App_Store_Badge_US.png" alt="Download Piksy on the App Store" class="app-store-badge">
-                        </a>
-                        <p>macOS</p>
-                    </div>
-
-                    <!-- <div class="simple-tomato">
-                        <a href="https://apps.apple.com/app/simple-tomato/id6740024311" target="_blank">
-                            <img src="/images/Simple-Tomato_icon.png" alt="Simple Tomato App" class="app-icon" id="simple-tomato-icon" title="Simple Tomato for iOS and iPadOS">
-                        </a>
-                        <a href="https://apps.apple.com/app/simple-tomato/id6740024311" target="_blank">
-                            <img src="/images/Download_on_the_App_Store_Badge_US.png" alt="Download Simple Tomato on the App Store" class="app-store-badge">
-                        </a>
-                        <p>iOS & iPadOS</p>
-                    </div> -->
-
-                </div>
-            </div>
-
-        </div>
-    </body>
+<body>
+    <p>Redirecting to <a href="/">vnton.xyz</a>…</p>
+</body>
 
 </html>

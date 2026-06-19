@@ -1,11 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vnt0n</title>
-</head>
-<body>
 
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vnt0n — Simple apps for iPhone and Mac</title>
+    <meta name="description"
+        content="Antoine Chosson — independent developer. Small, focused apps for iPhone and Mac. No ads, no tracking.">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/site.css?v=1">
+    <script src="/javascript/main.js" defer></script>
+    <script src="/javascript/support-bar.js" defer></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+
+<body>
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="/">Vnt0n</a>
+            <div class="nav-links">
+                <a class="back-link" href="#support">Support</a>
+                <a class="back-link" href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Simple apps, made with care.</h1>
+            <p class="lead">Small, focused apps for iPhone and Mac.</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Apps -->
+        <section class="section" id="apps">
+            <div class="container">
+                <h2 class="section-title">Apps</h2>
+                <div class="apps-grid">
+
+                    <a class="app-card" href="/apps/simple-dart-club/">
+                        <img class="app-icon" src="/images/Simple-Dart-Club_icon.png" alt="Simple Dart Club icon">
+                        <div class="app-meta">
+                            <h3>Simple Dart Club</h3>
+                            <span class="badge">iOS &amp; iPadOS</span>
+                            <p>The easiest darts scoring app — official WDF rules, 1 to 4 players.</p>
+                        </div>
+                    </a>
+
+                    <a class="app-card" href="/apps/simple-sleep-control/">
+                        <img class="app-icon" src="/images/Simple-Sleep-Mode_icon.png" alt="Simple Sleep Control icon">
+                        <div class="app-meta">
+                            <h3>Simple Sleep Control</h3>
+                            <span class="badge">macOS</span>
+                            <p>A no-fuss menu-bar app to control exactly when your Mac sleeps.</p>
+                        </div>
+                    </a>
+
+                    <a class="app-card" href="/apps/piksy/">
+                        <img class="app-icon" src="/images/Piksy_icon.png" alt="Piksy icon">
+                        <div class="app-meta">
+                            <h3>Piksy</h3>
+                            <span class="badge">macOS</span>
+                            <p>Decorate your Mac's menu bar with little icons, just for fun.</p>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy -->
+        <section class="section" id="about">
+            <div class="container">
+                <h2 class="section-title">About</h2>
+                <div class="prose">
+                    <p>I'm Antoine, an independent developer based in France. I make small, focused
+                        apps for iPhone and Mac — the kind that do one thing well, then get out of
+                        your way.</p>
+                    <p><strong>No ads. No tracking. No data collected.</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support -->
+        <section class="section support" id="support">
+            <div class="container">
+                <h2 class="section-title">Support my work</h2>
+                <div class="support-card">
+                    <p>Every app I make is <strong>without ads, or tracking, or data collection</strong>. If one
+                        of these apps earns a spot on your iPhone or Mac, you can leave a tip of your
+                        choice. That's what keeps them alive.</p>
+                        <p>Thank you. ❤️</p>
+                    <form class="donate-form" action="https://www.paypal.com/donate" method="post" target="_top">
+                        <input type="hidden" name="hosted_button_id" value="75S3323QV6G7Q">
+                        <button type="submit" class="btn">Leave a tip</button>
+                    </form>
+                    <p class="support-note">Secure payment via PayPal — any amount you like.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="section" id="contact">
+            <div class="container">
+                <h2 class="section-title">Contact me</h2>
+                <div class="contact-card">
+                    <form id="contactForm" action="/apps/send_email.php" method="post">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="topic">It's about…</label>
+                            <select id="topic" name="topic" class="styled-select" required>
+                                <option value="" disabled selected>—</option>
+                                <option value="simple-dart-club">Simple Dart Club</option>
+                                <option value="simple-sleep-control">Simple Sleep Control</option>
+                                <option value="piksy">Piksy</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" required autocomplete="off"></textarea>
+                        </div>
+                        <div class="g-recaptcha" data-sitekey="6LducBcqAAAAAG1LdAd7d_M5RwQsQW2oCXvb6vrk"></div>
+                        <div class="form-group">
+                            <button type="submit" class="btn" name="ok">Send</button>
+                        </div>
+                    </form>
+                    <div id="messageContainer">
+                        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                            <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none" />
+                            <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+                        </svg>
+                        <h3>Message sent</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Made in France · <a href="mailto:contact@vnton.xyz">contact@vnton.xyz</a></p>
+            <p class="footer-links">
+                Privacy:
+                <a href="/apps/simple-dart-club/privacy.html">Simple Dart Club</a> ·
+                <a href="/apps/simple-sleep-control/privacy.html">Simple Sleep Control</a> ·
+                <a href="/apps/piksy/privacy.html">Piksy</a>
+            </p>
+            <p class="muted">© 2026 Vnt0n</p>
+        </div>
+    </footer>
 </body>
+
 </html>

@@ -7,7 +7,7 @@ header('Content-Type: text/html; charset=UTF-8');
 try {
     // Vérifier que la requête est en POST
     if ($_SERVER["REQUEST_METHOD"] != "POST") {
-        throw new Exception("Méthode non autorisée");
+        throw new Exception("Method not allowed");
     }
 
     // Configuration
@@ -34,31 +34,31 @@ try {
     $errors = [];
 
     if (empty($name)) {
-        $errors[] = "Le nom est requis";
+        $errors[] = "Name is required";
     }
 
     if (empty($email)) {
-        $errors[] = "L'email est requis";
+        $errors[] = "Email is required";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = "Format d'email invalide";
+        $errors[] = "Invalid email format";
     }
 
     if (empty($topic)) {
-        $errors[] = "Le sujet est requis";
+        $errors[] = "Topic is required";
     }
 
     if (empty($message)) {
-        $errors[] = "Le message est requis";
+        $errors[] = "Message is required";
     }
 
     // Protection anti-spam basique
     if (strlen($message) > 5000) {
-        $errors[] = "Message trop long";
+        $errors[] = "Message too long";
     }
 
     // Validation du reCAPTCHA
     if (empty($recaptcha_response)) {
-        $errors[] = "Veuillez compléter le captcha";
+        $errors[] = "Please complete the captcha";
     } else {
         // Vérifier le captcha avec l'API Google
         $verify_url = "https://www.google.com/recaptcha/api/siteverify";
@@ -84,7 +84,7 @@ try {
             $verify_result = json_decode($verify_response, true);
 
             if (!$verify_result || !$verify_result['success']) {
-                $errors[] = "Validation du captcha échouée";
+                $errors[] = "Captcha validation failed";
                 error_log("reCAPTCHA validation failed: " . json_encode($verify_result));
             }
         }
@@ -95,7 +95,7 @@ try {
     // Si il y a des erreurs, les retourner
     if (!empty($errors)) {
         http_response_code(400);
-        throw new Exception("Erreurs de validation: " . implode(", ", $errors));
+        throw new Exception("Validation errors: " . implode(", ", $errors));
     }
 
     // Mapper les topics pour un affichage plus lisible
@@ -103,7 +103,8 @@ try {
         'simple-dart-club' => 'Simple Dart Club',
         'simple-sleep-control' => 'Simple Sleep Control',
         'piksy' => 'Piksy',
-        'other' => 'Autre'
+        'simple-tomato' => 'Simple Tomato',
+        'other' => 'Other'
     ];
 
     $topic_display = isset($topic_labels[$topic]) ? $topic_labels[$topic] : $topic;
@@ -153,10 +154,10 @@ Captcha validé: Oui";
         */
 
         // Message de succès que le JavaScript attend
-        echo "Thank you for your message! Nous vous répondrons bientôt.";
+        echo "Thank you for your message! I'll get back to you soon.";
 
     } else {
-        throw new Exception("Échec de l'envoi de l'email");
+        throw new Exception("Failed to send the email");
     }
 
 } catch (Exception $e) {
@@ -168,6 +169,6 @@ Captcha validé: Oui";
         http_response_code(500);
     }
 
-    echo "Erreur lors de l'envoi du message: " . $e->getMessage();
+    echo "Error sending your message: " . $e->getMessage();
 }
 ?>
