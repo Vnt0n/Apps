@@ -16,8 +16,8 @@
         bar.setAttribute('aria-label', 'Support Vnt0n');
         bar.innerHTML =
             '<div class="tip-bar-inner">' +
-                '<p class="tip-bar-text">Every app here is <strong>free and ad-free</strong>, built by ' +
-                'one person. A small tip keeps me independent — and funds what’s next.</p>' +
+                '<p class="tip-bar-text">Every app here is <strong>free, ad-free and private</strong>, built by ' +
+                'one person. A small tip keeps me independent — and funds what\'s next.</p>' +
                 '<form class="donate-form" action="https://www.paypal.com/donate" method="post" target="_top">' +
                     '<input type="hidden" name="hosted_button_id" value="75S3323QV6G7Q">' +
                     '<button type="submit" class="btn tip-bar-btn">Leave a tip ❤️</button>' +

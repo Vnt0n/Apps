@@ -100,6 +100,7 @@ try {
 
     // Mapper les topics pour un affichage plus lisible
     $topic_labels = [
+        'filo' => "Fil'o",
         'simple-dart-club' => 'Simple Dart Club',
         'simple-sleep-control' => 'Simple Sleep Control',
         'piksy' => 'Piksy',

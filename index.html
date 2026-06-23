@@ -8,7 +8,7 @@
     <meta name="description"
         content="Antoine Chosson — independent developer. Small, focused apps for iPhone and Mac. No ads, no tracking.">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/css/site.css?v=1">
+    <link rel="stylesheet" href="/css/site.css?v=2">
     <script src="/javascript/main.js" defer></script>
     <script src="/javascript/support-bar.js" defer></script>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
@@ -38,6 +38,18 @@
             <div class="container">
                 <h2 class="section-title">Apps</h2>
                 <div class="apps-grid">
+
+                    <!-- FILO:START — coming-soon teaser. To hide before release, delete this block.
+                    <a class="app-card" href="/apps/filo/">
+                        <img class="app-icon" src="/images/filo_icon.png" alt="Fil'o icon">
+                        <div class="app-meta">
+                            <h3>Fil'o</h3>
+                            <span class="badge">macOS</span>
+                            <span class="badge badge-accent">Coming soon</span>
+                            <p>Reads each new file and gives it a clear, meaningful name — automatically and privately.</p>
+                        </div>
+                    </a>
+                    FILO:END -->
 
                     <a class="app-card" href="/apps/simple-dart-club/">
                         <img class="app-icon" src="/images/simple-dart-club_icon.png" alt="Simple Dart Club icon">
@@ -88,7 +100,7 @@
             <div class="container">
                 <h2 class="section-title">Support my work</h2>
                 <div class="support-card">
-                    <p>Every app I make is <strong>without ads, or tracking, or data collection</strong>. If one
+                    <p>Every app here is <strong>free, without ads, or tracking, or data collection</strong>. If one
                         of these apps earns a spot on your iPhone or Mac, you can leave a tip of your
                         choice. That's what keeps them alive.</p>
                         <p>Thank you. ❤️</p>
@@ -119,6 +131,9 @@
                             <label for="topic">It's about…</label>
                             <select id="topic" name="topic" class="styled-select" required>
                                 <option value="" disabled selected>—</option>
+                                <!-- FILO:START — remove this option when hiding Fil'o -->
+                                <option value="filo">Fil'o</option>
+                                <!-- FILO:END -->
                                 <option value="simple-dart-club">Simple Dart Club</option>
                                 <option value="simple-sleep-control">Simple Sleep Control</option>
                                 <option value="piksy">Piksy</option>
@@ -151,6 +166,9 @@
             <p>Made in France</p>
             <p class="footer-links">
                 Privacy:
+                <!-- FILO:START — remove this link (and the trailing ·) when hiding Fil'o
+                <a href="/apps/filo/privacy.html">Fil'o</a> ·
+                FILO:END -->
                 <a href="/apps/simple-dart-club/privacy.html">Simple Dart Club</a> ·
                 <a href="/apps/simple-sleep-control/privacy.html">Simple Sleep Control</a> ·
                 <a href="/apps/piksy/privacy.html">Piksy</a>
