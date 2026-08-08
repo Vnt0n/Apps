@@ -11,7 +11,7 @@ try {
     }
 
     // Configuration
-    $to_email = "antoine.chosson@gmail.com";
+    $to_email = "antoine.chosson@proton.me";
     $recaptcha_secret_key = "6LducBcqAAAAAJ-Lz5K3Q-psYin79lL370UNHiAB";
     $from_name = "Contact Vnt0n Website";
 
