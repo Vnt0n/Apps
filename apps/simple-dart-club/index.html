@@ -6,10 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Simple Dart Club — Vnt0n</title>
     <meta name="description"
-        content="The easiest darts scoring app ever. Official World Darts Federation rules, 1 to 4 players. No ads, no tracking, free.">
+        content="A darts scoreboard for 1 to 4 players — official World Darts Federation rules, saved games, checkout suggestions and full statistics. No ads, no tracking, free.">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/css/site.css?v=1">
+    <link rel="stylesheet" href="/css/site.css?v=3">
     <script src="/javascript/support-bar.js" defer></script>
+    <script src="/javascript/carousel.js" defer></script>
 </head>
 
 <body>
@@ -38,8 +39,73 @@
             <div class="container">
                 <div class="prose">
                     <p>From 1 to 4 players, you play with the Official Rules of the World Darts
-                        Federation — the rules used in darts championships. Nothing more, nothing less.</p>
-                    <p>Simple to use, so you can focus on the game, not on your device.</p>
+                        Federation — the rules used in darts championships. Type in the names, pick
+                        301 or 501, throw.</p>
+                    <p>The app does the arithmetic, catches busts, checks the finishing double and
+                        shows you the way out. You focus on the board, not on your device.</p>
+                    <p>And it remembers. A leg in progress survives closing the app, finished games
+                        are kept for good — dart by dart — and every player gets a full set of
+                        statistics.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="carousel carousel--portrait" data-carousel>
+                    <div class="carousel-viewport" tabindex="0" role="group"
+                        aria-roledescription="carousel"
+                        aria-label="Simple Dart Club screenshots — scroll, or use the arrow keys">
+                        <div class="carousel-slide">
+                            <img src="/images/simple-dart-club/shot-01.jpg" width="640" height="1385"
+                                alt="The home screen, with up to four players, 301 or 501, and Double Out">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-dart-club/shot-02.jpg" width="640" height="1385" loading="lazy"
+                                alt="The scoring keypad during a turn, showing the score still to go">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-dart-club/shot-03.jpg" width="640" height="1385" loading="lazy"
+                                alt="A player's all-time stats: averages, best turn, 100+, 140+, 180s, best leg and a progression chart">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-dart-club/shot-04.jpg" width="640" height="1385" loading="lazy"
+                                alt="The History and Stats screen, listing every player and every past game">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-dart-club/shot-05.jpg" width="640" height="1385" loading="lazy"
+                                alt="A finished game kept turn by turn, with three-dart averages for each player">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-dart-club/shot-06.jpg" width="640" height="1385" loading="lazy"
+                                alt="Checkout practice, showing the way out of 161">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-dart-club/shot-07.jpg" width="640" height="1385" loading="lazy"
+                                alt="The options sheet: Double In, a series of 3, 5 or 7 legs, training and the rules">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-dart-club/shot-08.jpg" width="640" height="1385" loading="lazy"
+                                alt="The official World Darts Federation rules, built into the app">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-dart-club/shot-09.jpg" width="640" height="1385" loading="lazy"
+                                alt="The language picker, with nine languages">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-dart-club/shot-10.jpg" width="640" height="1385" loading="lazy"
+                                alt="The winning screen, with the running tally of victories">
+                        </div>
+                    </div>
+                    <div class="carousel-controls" hidden>
+                        <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous screenshot">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                        </button>
+                        <div class="carousel-dots"></div>
+                        <button type="button" class="carousel-btn" data-carousel-next aria-label="Next screenshot">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -47,12 +113,19 @@
         <section class="section">
             <div class="container">
                 <ul class="features">
-                    <li>Official World Darts Federation rules</li>
-                    <li>1 to 4 players</li>
-                    <li>301 or 501, with optional Double Out</li>
-                    <li>Average throw scores</li>
-                    <li>Built-in reminder of the rules</li>
-                    <li>No data collected, no in-app purchases, no ads — completely free</li>
+                    <li>Official World Darts Federation rules, built into the app</li>
+                    <li>1 to 4 players, 301 or 501, with optional Double Out and Double In</li>
+                    <li>Checkouts shown on your turn, worked out again after every dart</li>
+                    <li>Saved as you go — come back to the same board, and keep every finished game</li>
+                    <li>Statistics for each player: three-dart averages, first 9, checkout % and the
+                        doubles you actually hit, 100+, 140+ and 180s, best leg, progression chart and
+                        head-to-head records</li>
+                    <li>Match play: first to 3, 5 or 7 legs</li>
+                    <li>Checkout practice, with the number of darts it took you</li>
+                    <li>Undo goes back turn by turn, not just the last dart</li>
+                    <li>Nine languages, on iPhone and iPad</li>
+                    <li>Dynamic Type, VoiceOver and Reduce Motion supported throughout</li>
+                    <li>No data collected, no in-app purchases, no ads — completely free, and offline</li>
                 </ul>
             </div>
         </section>

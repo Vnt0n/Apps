@@ -6,10 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Simple Sleep Control — Vnt0n</title>
     <meta name="description"
-        content="A lightweight menu-bar app that puts your Mac's sleep behavior in your hands. No ads, no tracking, free.">
+        content="A lightweight menu-bar app that puts your Mac's sleep behavior in your hands — manually, on a timer, or automatically while your apps are running. No ads, no tracking, free.">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/css/site.css?v=1">
+    <link rel="stylesheet" href="/css/site.css?v=3">
     <script src="/javascript/support-bar.js" defer></script>
+    <script src="/javascript/carousel.js" defer></script>
 </head>
 
 <body>
@@ -38,18 +39,61 @@
             <div class="container">
                 <div class="prose">
                     <p>A lightweight, no-fuss menu-bar app that puts your Mac's sleep behavior in your
-                        hands. Click the icon, pick what you need, and get on with your day.</p>
+                        hands. One click to stay awake, one click to let go.</p>
                     <p>Keep your Mac — or just its display — awake while you download, present, render,
-                        or read. Then let it sleep exactly when you want.</p>
+                        or read. Then let it sleep exactly when you want: at a time you pick, or after
+                        a timer runs out.</p>
+                    <p>Or let it decide for you. Choose up to four apps, and your Mac stays awake only
+                        while they are running — the app launches, your Mac stays up; it quits,
+                        everything goes back to normal.</p>
                 </div>
             </div>
         </section>
 
         <section class="section">
             <div class="container">
-                <div class="screenshot-frame">
-                    <img src="/images/simple-sleep-control/screenshot.jpg"
-                        alt="Simple Sleep Control menu-bar interface">
+                <div class="carousel" data-carousel>
+                    <div class="carousel-viewport" tabindex="0" role="group"
+                        aria-roledescription="carousel"
+                        aria-label="Simple Sleep Control screenshots — scroll, or use the arrow keys">
+                        <div class="carousel-slide">
+                            <img src="/images/simple-sleep-control/shot-01.jpg" width="1600" height="1000"
+                                alt="The Simple Sleep Control panel, with Display and System modes and every option at a glance">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-sleep-control/shot-02.jpg" width="1600" height="1000" loading="lazy"
+                                alt="Setting a timer, from 1 minute to 6 hours, before everything turns off">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-sleep-control/shot-03.jpg" width="1600" height="1000" loading="lazy"
+                                alt="Keeping the Mac awake until a chosen time of day">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-sleep-control/shot-04.jpg" width="1600" height="1000" loading="lazy"
+                                alt="Choosing the battery level at which everything turns off">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-sleep-control/shot-05.jpg" width="1600" height="1000" loading="lazy"
+                                alt="Keeping the Mac awake only while chosen apps are running — up to four">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-sleep-control/shot-06.jpg" width="1600" height="1000" loading="lazy"
+                                alt="Choosing whether a right- or left-click on the menu-bar icon toggles sleep prevention">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="/images/simple-sleep-control/shot-07.jpg" width="1600" height="1000" loading="lazy"
+                                alt="Picking the menu-bar icon, from Zzz to a coffee cup, moon or star">
+                        </div>
+                    </div>
+                    <div class="carousel-controls" hidden>
+                        <button type="button" class="carousel-btn" data-carousel-prev aria-label="Previous screenshot">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                        </button>
+                        <div class="carousel-dots"></div>
+                        <button type="button" class="carousel-btn" data-carousel-next aria-label="Next screenshot">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -58,14 +102,17 @@
             <div class="container">
                 <ul class="features">
                     <li>Prevent display sleep or system sleep in one click</li>
-                    <li>Keep your Mac awake until a time you choose</li>
-                    <li>Set a timer to turn everything off after a delay</li>
+                    <li>Stay awake automatically while your chosen apps are running — up to four</li>
+                    <li>Turn prevention on or off from the menu bar, without opening the panel</li>
+                    <li>Keep your Mac awake until a time you choose, or set a timer from 1 minute to 6 hours</li>
+                    <li>An optional countdown in the menu bar shows the time remaining</li>
                     <li>Choose what happens at the end: sleep right away, or go back to normal</li>
                     <li>Lock the screen or start the screen saver while staying awake</li>
-                    <li>Low-battery safety net to protect the battery</li>
-                    <li>Your setting stays active after you unlock or restart</li>
-                    <li>Start automatically at login</li>
-                    <li>Fully accessible with VoiceOver</li>
+                    <li>Low-battery safety net, at the level you choose, to protect the battery</li>
+                    <li>Keyboard shortcuts for everything</li>
+                    <li>Pick the menu-bar icon you like best</li>
+                    <li>Your setting stays active after you unlock or restart, and the app can open at login</li>
+                    <li>A dedicated VoiceOver interface (⌘F), with every feature — in nine languages</li>
                 </ul>
             </div>
         </section>
