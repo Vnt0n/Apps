@@ -8,23 +8,34 @@
     <meta name="description"
         content="A darts scoreboard for 1 to 4 players — official World Darts Federation rules, saved games, checkout suggestions and full statistics. No ads, no tracking, free.">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/css/site.css?v=3">
+    <link rel="stylesheet" href="/css/site.css?v=5">
     <script src="/javascript/support-bar.js" defer></script>
     <script src="/javascript/carousel.js" defer></script>
 </head>
 
 <body>
+    <!-- Icon sprite -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+        <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></symbol>
+    </svg>
     <nav class="nav">
         <div class="container nav-inner">
             <a class="brand" href="/">Vnt0n</a>
-            <a class="back-link" href="/#apps">← Apps</a>
+            <div class="nav-links">
+                <a class="back-link" href="/#apps">← Apps</a>
+                <a class="nav-tip" href="#support">
+                    <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Support
+                </a>
+            </div>
         </div>
     </nav>
 
     <main>
         <header class="app-hero">
             <div class="container">
-                <img class="app-icon" src="/images/simple-dart-club_icon.png" alt="Simple Dart Club icon">
+                <img class="app-icon" src="/images/icons/simple-dart-club.png" alt="Simple Dart Club icon">
                 <h1>Simple Dart Club</h1>
                 <div><span class="badge">iOS &amp; iPadOS</span></div>
                 <p class="app-tagline">The easiest darts scoring app ever.</p>
@@ -127,6 +138,35 @@
                     <li>Dynamic Type, VoiceOver and Reduce Motion supported throughout</li>
                     <li>No data collected, no in-app purchases, no ads — completely free, and offline</li>
                 </ul>
+            </div>
+        </section>
+
+        <!-- Support -->
+        <section class="section" id="support">
+            <div class="container">
+                <div class="support-card support-card--compact">
+                    <div class="support-heart">
+                        <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+                    </div>
+                    <h2>Enjoying Simple Dart Club?</h2>
+                    <p class="support-lead">Simple Dart Club is <strong>free, with no ads and no tracking</strong>.
+                        If it earned a spot on your iPhone or iPad, a small tip helps keep it that way — and
+                        funds what's next.</p>
+                    <div class="support-actions">
+                        <a class="btn btn-heart btn-lg" href="https://www.paypal.com/donate/?hosted_button_id=75S3323QV6G7Q"
+                            target="_blank" rel="noopener">
+                            <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Leave a tip
+                        </a>
+                        <a class="btn btn-secondary btn-lg" href="https://apps.apple.com/app/id6572311881?action=write-review"
+                            target="_blank" rel="noopener">
+                            <svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg>Rate it on the App Store
+                        </a>
+                    </div>
+                    <p class="support-note">
+                        <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+                        Secure payment via PayPal · any amount you like
+                    </p>
+                </div>
             </div>
         </section>
     </main>

@@ -6,105 +6,169 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Vnt0n — Simple apps for iPhone and Mac</title>
     <meta name="description"
-        content="Antoine Chosson — independent developer. Small, focused apps for iPhone and Mac. No ads, no tracking.">
+        content="Antoine Chosson — independent developer. Small, focused apps for iPhone and Mac. Free, no ads, no tracking.">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/css/site.css?v=3">
+    <link rel="stylesheet" href="/css/site.css?v=5">
     <script src="/javascript/main.js" defer></script>
-    <!-- <script src="/javascript/support-bar.js" defer></script> -->
+    <script src="/javascript/support-bar.js" defer></script>
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </head>
 
 <body>
+    <!-- Icon sprite -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></symbol>
+        <symbol id="i-apps" viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></symbol>
+        <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></symbol>
+    </svg>
+
     <nav class="nav">
         <div class="container nav-inner">
             <a class="brand" href="/">Vnt0n</a>
             <div class="nav-links">
-                <a class="back-link" href="#support">Support</a>
+                <a class="back-link" href="#apps">Apps</a>
                 <a class="back-link" href="#contact">Contact</a>
+                <a class="nav-tip" href="#support">
+                    <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Support
+                </a>
             </div>
         </div>
     </nav>
 
     <header class="hero">
         <div class="container">
+            <div class="hero-icons" aria-hidden="true">
+                <img src="/images/icons/simple-sleep-control.png" alt="" width="64" height="64">
+                <img src="/images/icons/simple-dart-club.png" alt="" width="64" height="64">
+                <img src="/images/icons/piksy.png" alt="" width="64" height="64">
+            </div>
             <h1>Simple apps, made with care.</h1>
-            <p class="lead">Small, focused apps for iPhone and Mac.</p>
+            <p class="lead">Small, focused apps for iPhone and Mac.<br>Free, with no ads and no tracking.</p>
+            <div class="hero-actions">
+                <a class="btn btn-secondary btn-lg" href="#apps">Explore the apps</a>
+                <a class="btn btn-heart btn-lg" href="#support">
+                    <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Support my work
+                </a>
+            </div>
         </div>
     </header>
 
     <main>
-
-      <section class="support">
-        <p class="lead">Show your support by downloading<br>and reviewing my apps!</p>
-      </section>
-
-      <!-- <section class="section support" id="support">
-          <div class="container">
-              <h2 class="section-title">Support my work</h2>
-              <div class="support-card">
-                  <p>Every app here is <strong>free, without ads, or tracking, or data collection</strong>. If one
-                      of these apps earns a spot on your iPhone or Mac, you can leave a tip of your
-                      choice. That's what keeps them alive.</p>
-                      <p>Thank you. ❤️</p>
-                  <form class="donate-form" action="https://www.paypal.com/donate" method="post" target="_top">
-                      <input type="hidden" name="hosted_button_id" value="75S3323QV6G7Q">
-                      <button type="submit" class="btn">Leave a tip</button>
-                  </form>
-                  <p class="support-note">Secure payment via PayPal — any amount you like.</p>
-              </div>
-          </div>
-      </section> -->
         <!-- Apps -->
-        <section class="section" id="apps">
+        <section class="section apps" id="apps">
             <div class="container">
                 <h2 class="section-title">Apps</h2>
-                <div class="apps-grid">
+                <div class="lineup">
 
                     <!-- FILO:START — coming-soon teaser. To hide before release, delete this block.
-                    <a class="app-card" href="/apps/filo/">
-                        <img class="app-icon" src="/images/filo_icon.png" alt="Fil'o icon">
-                        <div class="app-meta">
-                            <h3>Fil'o</h3>
-                            <span class="badge">macOS</span>
-                            <span class="badge badge-accent">Coming soon</span>
-                            <p>Reads each new file and gives it a clear, meaningful name — automatically and privately.</p>
-                        </div>
-                      </a>
-                      FILO:END -->
-                      <!-- Support -->
+                    <a class="lineup-item" href="/apps/filo/" style="--tint: #8b6cf6">
+                        <img class="lineup-icon" src="/images/filo_icon.png" alt="" width="96" height="96">
+                        <span class="lineup-platform">macOS</span>
+                        <h3>Fil'o</h3>
+                        <p>Reads each new file and gives it a clear, meaningful name — automatically and privately.</p>
+                        <span class="badge badge-accent">Coming soon</span>
+                        <span class="lineup-more"><span class="lineup-more-label">Learn more</span><span class="chev" aria-hidden="true">›</span></span>
+                    </a>
+                    FILO:END -->
 
-                    <a class="app-card" href="/apps/simple-dart-club/">
-                        <img class="app-icon" src="/images/simple-dart-club_icon.png" alt="Simple Dart Club icon">
-                        <div class="app-meta">
-                            <h3>Simple Dart Club</h3>
-                            <span class="badge">iOS &amp; iPadOS</span>
-                            <p>Darts scoring for 1 to 4 players — official WDF rules, saved games and full stats.</p>
-                        </div>
+                    <a class="lineup-item" href="/apps/simple-dart-club/" style="--tint: #e2704f">
+                        <img class="lineup-icon" src="/images/icons/simple-dart-club.png" alt="" width="96" height="96">
+                        <span class="lineup-platform">iOS &amp; iPadOS</span>
+                        <h3>Simple Dart Club</h3>
+                        <p>Darts scoring for 1 to 4 players — official WDF rules, saved games and full stats.</p>
+                        <span class="lineup-more"><span class="lineup-more-label">Learn more</span><span class="chev" aria-hidden="true">›</span></span>
                     </a>
 
-                    <a class="app-card" href="/apps/simple-sleep-control/">
-                        <img class="app-icon" src="/images/simple-sleep-control_icon.png" alt="Simple Sleep Control icon">
-                        <div class="app-meta">
-                            <h3>Simple Sleep Control</h3>
-                            <span class="badge">macOS</span>
-                            <p>A no-fuss menu-bar app to control exactly when your Mac sleeps — manually or automatically.</p>
-                        </div>
+                    <a class="lineup-item" href="/apps/simple-sleep-control/" style="--tint: #7b3ff2">
+                        <img class="lineup-icon" src="/images/icons/simple-sleep-control.png" alt="" width="96" height="96">
+                        <span class="lineup-platform">macOS</span>
+                        <h3>Simple Sleep Control</h3>
+                        <p>A no-fuss menu-bar app to control exactly when your Mac sleeps — manually or automatically.</p>
+                        <span class="lineup-more"><span class="lineup-more-label">Learn more</span><span class="chev" aria-hidden="true">›</span></span>
                     </a>
 
-                    <a class="app-card" href="/apps/piksy/">
-                        <img class="app-icon" src="/images/piksy_icon.png" alt="Piksy icon">
-                        <div class="app-meta">
-                            <h3>Piksy</h3>
-                            <span class="badge">macOS</span>
-                            <p>Decorate your Mac's menu bar with little icons, just for fun.</p>
-                        </div>
+                    <a class="lineup-item" href="/apps/piksy/">
+                        <img class="lineup-icon" src="/images/icons/piksy.png" alt="" width="96" height="96">
+                        <span class="lineup-platform">macOS</span>
+                        <h3>Piksy</h3>
+                        <p>Decorate your Mac's menu bar with little icons, just for fun.</p>
+                        <span class="lineup-more"><span class="lineup-more-label">Learn more</span><span class="chev" aria-hidden="true">›</span></span>
                     </a>
 
                 </div>
             </div>
         </section>
 
-        <!-- Philosophy -->
+        <!-- Support -->
+        <section class="section" id="support">
+            <div class="container">
+                <div class="support-card">
+                    <div class="support-heart">
+                        <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+                    </div>
+                    <h2>Keep these apps free</h2>
+                    <p class="support-lead">Every app here is <strong>free, with no ads, no tracking and no data
+                        collection</strong> — and it will stay that way. They're made by one person, in France.
+                        If one of them earned a spot on your iPhone or Mac, a tip of any amount helps keep
+                        them alive.</p>
+
+                    <ul class="support-uses">
+                        <li>
+                            <svg class="icon" aria-hidden="true"><use href="#i-apps"/></svg>
+                            <strong>On the App Store</strong>
+                            <span>Apple charges €99 a year just to keep them listed.</span>
+                        </li>
+                        <li>
+                            <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+                            <strong>Updates &amp; new apps</strong>
+                            <span>Time to fix, polish and build what's next.</span>
+                        </li>
+                        <li>
+                            <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+                            <strong>Free for everyone</strong>
+                            <span>No ads, no subscriptions — tips pay the way instead.</span>
+                        </li>
+                    </ul>
+
+                    <div class="support-actions">
+                        <a class="btn btn-heart btn-lg"
+                            href="https://www.paypal.com/donate/?hosted_button_id=75S3323QV6G7Q"
+                            target="_blank" rel="noopener">
+                            <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Leave a tip
+                        </a>
+                    </div>
+                    <p class="support-note">
+                        <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+                        Secure payment via PayPal · any amount you like
+                    </p>
+
+                    <div class="support-alt">
+                        <p>Can't tip right now? A review on the App Store helps a lot too.</p>
+                        <div class="review-icons">
+                            <a href="https://apps.apple.com/app/id6572311881?action=write-review"
+                                target="_blank" rel="noopener" title="Review Simple Dart Club">
+                                <img src="/images/icons/simple-dart-club.png" alt="Review Simple Dart Club"
+                                    width="48" height="48" loading="lazy">
+                            </a>
+                            <a href="https://apps.apple.com/app/id6736709999?action=write-review"
+                                target="_blank" rel="noopener" title="Review Simple Sleep Control">
+                                <img src="/images/icons/simple-sleep-control.png" alt="Review Simple Sleep Control"
+                                    width="48" height="48" loading="lazy">
+                            </a>
+                            <a href="https://apps.apple.com/app/id6741357895?action=write-review"
+                                target="_blank" rel="noopener" title="Review Piksy">
+                                <img src="/images/icons/piksy.png" alt="Review Piksy"
+                                    width="48" height="48" loading="lazy">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
         <section class="section" id="about">
             <div class="container">
                 <h2 class="section-title">About</h2>
@@ -116,7 +180,6 @@
                 </div>
             </div>
         </section>
-
 
         <!-- Contact -->
         <section class="section" id="contact">
@@ -167,7 +230,11 @@
 
     <footer class="footer">
         <div class="container">
-            <p>Made in France</p>
+            <p>Made in France ·
+                <a class="footer-tip" href="#support">
+                    <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Support my work
+                </a>
+            </p>
             <p class="footer-links">
                 Privacy:
                 <!-- <a href="/apps/filo/privacy.html">Fil'o</a> · -->

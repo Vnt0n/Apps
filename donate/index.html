@@ -1,22 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vnt0n — Donate</title>
-    <script>
-        window.onload = function() {
-            document.querySelector('input[name="submit"]').click();
-        }
-    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Support Vnt0n — Leave a tip</title>
+    <meta name="robots" content="noindex">
+    <!-- Short link (vnton.xyz/donate) straight to PayPal. The page below is only a fallback. -->
+    <meta http-equiv="refresh" content="2; url=https://www.paypal.com/donate/?hosted_button_id=75S3323QV6G7Q">
+    <script>window.location.replace('https://www.paypal.com/donate/?hosted_button_id=75S3323QV6G7Q');</script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/site.css?v=5">
 </head>
+
 <body>
-    <div style="display: none;">
-        <form action="https://www.paypal.com/donate" method="post" target="_top">
-            <input type="hidden" name="hosted_button_id" value="75S3323QV6G7Q" />
-            <input type="image" src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" border="0" name="submit" title="PayPal - The safer, easier way to pay online!" alt="Donate with PayPal button" />
-            <img alt="" border="0" src="https://www.paypal.com/en_FR/i/scr/pixel.gif" width="1" height="1" />
-        </form>
-    </div>
+    <nav class="nav">
+        <div class="container nav-inner">
+            <a class="brand" href="/">Vnt0n</a>
+            <a class="back-link" href="/#apps">← Apps</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section">
+            <div class="container">
+                <div class="support-card support-card--compact">
+                    <div class="support-heart">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                    <h2>Taking you to PayPal…</h2>
+                    <p class="support-lead">Thank you for supporting my apps — it means a lot.
+                        If nothing happens in a moment, use the button below.</p>
+                    <div class="support-actions">
+                        <a class="btn btn-heart btn-lg" href="https://www.paypal.com/donate/?hosted_button_id=75S3323QV6G7Q">
+                            Continue to PayPal
+                        </a>
+                    </div>
+                    <p class="support-note">Secure payment via PayPal · any amount you like</p>
+                </div>
+            </div>
+        </section>
+    </main>
 </body>
+
 </html>

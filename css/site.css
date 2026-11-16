@@ -12,6 +12,9 @@
     --border: rgba(0, 0, 0, 0.10);
     --accent: #0071e3;
     --accent-hover: #0077ed;
+    --heart: #ff2d55;
+    --heart-btn: #e11d48;
+    --heart-btn-hover: #be123c;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
     --radius: 18px;
     --radius-sm: 12px;
@@ -30,6 +33,9 @@
         --border: rgba(255, 255, 255, 0.14);
         --accent: #0a84ff;
         --accent-hover: #409cff;
+        --heart: #ff375f;
+        --heart-btn: #e11d48;
+        --heart-btn-hover: #f43f5e;
         --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px rgba(0, 0, 0, 0.55);
     }
 }
@@ -59,6 +65,25 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-hover); }
 
 ::selection { background: var(--accent); color: #fff; }
+
+/* Visible keyboard focus everywhere, invisible on mouse click */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+/* Anchored sections land below the sticky nav, not under it */
+section[id] { scroll-margin-top: 72px; }
+
+/* Inline SVG icons inherit the text color */
+.icon {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    flex-shrink: 0;
+}
 
 .container {
     width: 100%;
@@ -109,11 +134,37 @@ a:hover { color: var(--accent-hover); }
 }
 .back-link:hover { color: var(--accent); }
 
+/* "Support" pill in the nav — the one warm accent in the header */
+.nav-tip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--heart);
+    background: color-mix(in srgb, var(--heart) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--heart) 28%, transparent);
+    border-radius: 100px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+.nav-tip:hover {
+    color: var(--heart);
+    background: color-mix(in srgb, var(--heart) 17%, transparent);
+    border-color: color-mix(in srgb, var(--heart) 45%, transparent);
+}
+.nav-tip:hover .icon { animation: heartbeat 0.9s ease-in-out infinite; }
+
+@media (max-width: 420px) {
+    .nav-links { gap: 14px; }
+    .nav-tip { padding: 5px 11px; }
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
     text-align: center;
-    padding: clamp(64px, 12vw, 128px) 0 clamp(48px, 5vw, 80px);
+    padding: clamp(64px, 12vw, 128px) 0 clamp(28px, 4vw, 44px);
 }
 
 .hero h1 {
@@ -122,6 +173,7 @@ a:hover { color: var(--accent-hover); }
     font-weight: 600;
     letter-spacing: -0.025em;
     max-width: 16ch;
+    text-wrap: balance;
     margin: 0 auto;
 }
 
@@ -131,6 +183,40 @@ a:hover { color: var(--accent-hover); }
     max-width: 36ch;
     margin: 1.1em auto 0;
     line-height: 1.45;
+}
+
+/* A little fan of app icons above the headline */
+.hero-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+.hero-icons img {
+    width: 58px;
+    height: 58px;
+    border-radius: 22.5%;
+    box-shadow: 0 0 0 0.5px var(--border), 0 10px 22px -8px rgba(0, 0, 0, 0.45);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-icons img:nth-child(1) { transform: rotate(-8deg) translateY(5px); }
+.hero-icons img:nth-child(2) { width: 68px; height: 68px; }
+.hero-icons img:nth-child(3) { transform: rotate(8deg) translateY(5px); }
+.hero-icons:hover img:nth-child(1) { transform: rotate(-12deg) translate(-4px, 7px); }
+.hero-icons:hover img:nth-child(2) { transform: translateY(-3px); }
+.hero-icons:hover img:nth-child(3) { transform: rotate(12deg) translate(4px, 7px); }
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 34px;
+}
+@media (max-width: 480px) {
+    .hero-actions { flex-direction: column; align-items: center; }
+    .hero-actions .btn { width: min(100%, 260px); }
 }
 
 /* ---------- Sections ---------- */
@@ -159,52 +245,132 @@ a:hover { color: var(--accent-hover); }
 .prose p + p { margin-top: 1em; }
 .prose strong { color: var(--text); font-weight: 600; }
 
-/* ---------- Apps grid ---------- */
+/* ---------- Apps lineup ----------
+   No boxes: each app is an open column — big icon with a soft glow in its own
+   color, name, one line, "Learn more". On phones it turns into a tidy list. */
 
-.apps-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    max-width: 820px;
+.section.apps { padding-top: clamp(16px, 3vw, 32px); }
+
+.lineup {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 16px;
+    max-width: 920px;
     margin: 0 auto;
 }
 
-.app-card {
+.lineup-item {
+    --tint: #3a3a3c;
+    flex: 1 1 220px;
+    max-width: 290px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 18px;
-    padding: 20px;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    padding: 8px 12px;
+    text-align: center;
     color: var(--text);
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
-.app-card:hover {
-    color: var(--text);
-    transform: translateY(-3px);
-    box-shadow: var(--shadow);
-    border-color: transparent;
+.lineup-item:hover { color: var(--text); }
+
+.lineup-icon {
+    width: 96px;
+    height: 96px;
+    margin-bottom: 20px;
+    border-radius: 22.5%;
+    box-shadow:
+        0 0 0 0.5px var(--border),
+        0 16px 32px -12px color-mix(in srgb, var(--tint) 75%, transparent);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+.lineup-item:hover .lineup-icon {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow:
+        0 0 0 0.5px var(--border),
+        0 24px 44px -12px color-mix(in srgb, var(--tint) 90%, transparent);
+}
+
+.lineup-platform {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--text-secondary);
+}
+
+.lineup-item h3 {
+    margin-top: 4px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+}
+
+.lineup-item p {
+    flex-grow: 1;
+    max-width: 30ch;
+    margin-top: 8px;
+    font-size: 0.97rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.lineup-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    margin-top: 14px;
+    font-size: 0.97rem;
+    color: var(--accent);
+}
+.lineup-more .chev { transition: transform 0.2s ease; }
+.lineup-item:hover .lineup-more { color: var(--accent-hover); }
+.lineup-item:hover .chev { transform: translateX(3px); }
+
+.lineup-item .badge-accent { margin-top: 10px; }
+
+@media (max-width: 640px) {
+    .lineup {
+        flex-direction: column;
+        gap: 0;
+        max-width: 460px;
+    }
+    .lineup-item {
+        flex: none;
+        max-width: none;
+        display: grid;
+        grid-template-columns: 64px 1fr auto;
+        grid-template-areas:
+            "icon platform more"
+            "icon name     more"
+            "icon desc     more";
+        column-gap: 16px;
+        align-items: start;
+        padding: 18px 0;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+    }
+    .lineup-item:last-child { border-bottom: none; }
+    .lineup-icon {
+        grid-area: icon;
+        width: 64px;
+        height: 64px;
+        margin: 0;
+    }
+    .lineup-item:hover .lineup-icon { transform: none; }
+    .lineup-platform { grid-area: platform; font-size: 0.75rem; }
+    .lineup-item h3 { grid-area: name; margin-top: 1px; font-size: 1.1rem; }
+    .lineup-item p { grid-area: desc; max-width: none; margin-top: 3px; font-size: 0.92rem; }
+    .lineup-more { grid-area: more; align-self: center; margin: 0; font-size: 1.3rem; }
+    .lineup-more-label { display: none; }
+    .lineup-item .badge-accent { display: none; }
 }
 
 .app-icon {
     width: 68px;
     height: 68px;
-    border-radius: 22%;
+    border-radius: 22.5%;
     flex-shrink: 0;
-    box-shadow: inset 0 0 0 1px var(--border);
-}
-
-.app-meta h3 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-}
-.app-meta p {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    margin-top: 4px;
-    line-height: 1.4;
+    box-shadow: 0 0 0 0.5px var(--border), var(--shadow);
 }
 
 .badge {
@@ -249,6 +415,25 @@ a:hover { color: var(--accent-hover); }
 }
 .btn-secondary:hover { background: var(--bg-subtle); color: var(--text); border-color: var(--accent); }
 
+.btn-lg { padding: 16px 30px; font-size: 1.06rem; font-weight: 600; }
+.btn .icon { width: 1.1em; height: 1.1em; }
+.icon-star { color: #ff9f0a; }
+
+/* The tip button: warm, slightly glowing, gently beating on hover */
+.btn-heart {
+    background: var(--heart-btn);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--heart-btn) 32%, transparent);
+}
+.btn-heart:hover { background: var(--heart-btn-hover); color: #fff; }
+.btn-heart:hover .icon { animation: heartbeat 0.9s ease-in-out infinite; }
+
+@keyframes heartbeat {
+    0%, 60%, 100% { transform: scale(1); }
+    15% { transform: scale(1.22); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.12); }
+}
+
 /* App Store badge image */
 .app-store-badge { width: 150px; height: auto; margin: 0 auto; }
 .app-store-badge:hover { opacity: 0.85; }
@@ -258,31 +443,167 @@ a:hover { color: var(--accent-hover); }
 
 /* ---------- Support / Donate ---------- */
 
-.support { text-align: center; }
-.donate-form { display: inline; }
-
 .support-card {
-    max-width: 40rem;
+    max-width: 48rem;
     margin: 0 auto;
     text-align: center;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: clamp(28px, 5vw, 44px);
+    background:
+        radial-gradient(120% 85% at 50% 0%,
+            color-mix(in srgb, var(--heart) 12%, var(--bg-elev)) 0%,
+            var(--bg-elev) 72%);
+    border: 1px solid color-mix(in srgb, var(--heart) 22%, var(--border));
+    border-radius: 28px;
+    padding: clamp(32px, 6vw, 56px) clamp(20px, 5vw, 56px);
+    box-shadow: var(--shadow);
 }
-.support-card p {
+
+.support-heart {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    color: var(--heart);
+    background: color-mix(in srgb, var(--heart) 14%, transparent);
+}
+.support-heart .icon {
+    width: 30px;
+    height: 30px;
+    animation: heartbeat 2.6s ease-in-out infinite;
+}
+
+.support-card h2 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.support-lead {
+    max-width: 34rem;
+    margin: 14px auto 0;
     color: var(--text-secondary);
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     line-height: 1.6;
-    max-width: 33rem;
-    margin: 0 auto 1.5rem;
 }
-.support-card p strong { color: var(--text); font-weight: 600; }
+.support-lead strong { color: var(--text); font-weight: 600; }
+
+/* "Where your tip goes" — three small tiles */
+.support-uses {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 32px 0 34px;
+    text-align: left;
+}
+.support-uses li {
+    padding: 16px 16px 18px;
+    background: color-mix(in srgb, var(--bg-subtle) 75%, transparent);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+.support-uses .icon {
+    width: 22px;
+    height: 22px;
+    margin-bottom: 10px;
+    color: var(--heart);
+}
+.support-uses strong {
+    display: block;
+    font-size: 0.97rem;
+    font-weight: 600;
+    color: var(--text);
+}
+.support-uses span {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.87rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.support-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
 .support-note {
-    margin-top: 14px !important;
-    font-size: 0.82rem !important;
-    color: var(--text-secondary) !important;
-    opacity: 0.75 !important;
+    margin-top: 16px;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    text-wrap: balance;
+}
+.support-note .icon {
+    width: 0.95em;
+    height: 0.95em;
+    margin-right: 0.3em;
+    vertical-align: -0.1em;
+    opacity: 0.8;
+}
+
+/* "Can't tip? Leave a review" — the free way to help */
+.support-alt {
+    margin-top: 30px;
+    padding-top: 26px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+.review-icons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+.review-icons a {
+    position: relative;
+    display: block;
+    border-radius: 22%;
+    transition: transform 0.2s ease;
+}
+.review-icons a:hover { transform: translateY(-3px); }
+.review-icons img {
+    width: 48px;
+    height: 48px;
+    border-radius: 22%;
+    box-shadow: 0 0 0 0.5px var(--border), var(--shadow);
+}
+.review-icons a::after {
+    content: "★";
+    position: absolute;
+    right: -5px;
+    bottom: -5px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+    line-height: 1;
+    color: #fff;
+    background: #ff9f0a;
+    border: 2px solid var(--bg-elev);
+    border-radius: 50%;
+}
+
+/* Compact variant at the bottom of each app page */
+.support-card--compact { max-width: 40rem; }
+.support-card--compact .support-lead { margin-bottom: 28px; }
+
+@media (max-width: 640px) {
+    .support-uses { grid-template-columns: 1fr; }
+    .support-uses li {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 14px;
+        align-items: start;
+    }
+    .support-uses .icon { grid-row: span 2; margin: 2px 0 0; }
+    .support-uses span { margin-top: 1px; }
+    .support-actions .btn { width: 100%; }
 }
 
 /* ---------- Sticky tip bar ---------- */
@@ -319,7 +640,18 @@ a:hover { color: var(--accent-hover); }
     color: var(--text-secondary);
 }
 .tip-bar-text strong { color: var(--text); font-weight: 600; }
-.tip-bar-btn { padding: 9px 18px; font-size: 0.92rem; white-space: nowrap; }
+.tip-bar-heart {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--heart);
+    background: color-mix(in srgb, var(--heart) 13%, transparent);
+}
+.tip-bar-heart .icon { width: 18px; height: 18px; }
+.tip-bar-btn { padding: 10px 18px; font-size: 0.92rem; white-space: nowrap; box-shadow: none; }
 .tip-bar-close {
     flex-shrink: 0;
     width: 30px;
@@ -337,15 +669,21 @@ a:hover { color: var(--accent-hover); }
 
 body.has-tip-bar { padding-bottom: 76px; }
 
+/* On phones: one compact row — short text, button, close */
 @media (max-width: 640px) {
-    .tip-bar-inner { flex-wrap: wrap; gap: 10px 14px; padding: 12px 20px; }
-    .tip-bar-text { flex-basis: 100%; font-size: 0.85rem; }
-    .tip-bar-btn { flex: 1; }
-    body.has-tip-bar { padding-bottom: 138px; }
+    .tip-bar-inner { gap: 10px; padding: 10px 12px 10px 16px; }
+    .tip-bar-heart, .tip-bar-long { display: none; }
+    .tip-bar-text { font-size: 0.84rem; }
+    .tip-bar-btn { padding: 9px 14px; font-size: 0.88rem; }
+    body.has-tip-bar { padding-bottom: 72px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .tip-bar { transition: none; }
+    .support-heart .icon,
+    .btn-heart:hover .icon,
+    .nav-tip:hover .icon { animation: none; }
+    .hero-icons img { transition: none; }
 }
 
 /* ---------- Contact form ---------- */
@@ -629,17 +967,19 @@ body.has-tip-bar { padding-bottom: 76px; }
 .footer .footer-links a { color: var(--text-secondary); }
 .footer .footer-links a:hover { color: var(--accent); }
 .footer .muted { opacity: 0.7; }
+.footer .footer-tip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    color: var(--heart);
+    font-weight: 500;
+}
+.footer .footer-tip:hover { color: var(--heart); text-decoration: underline; }
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 720px) {
-    .apps-grid { grid-template-columns: 1fr; max-width: 460px; }
-}
-
 @media (max-width: 420px) {
     body { font-size: 16px; }
-    .app-card { padding: 16px; gap: 14px; }
-    .app-icon { width: 58px; height: 58px; }
 }
 
 /* ---------- Checkmark animation (form success) ---------- */
@@ -682,7 +1022,7 @@ body.has-tip-bar { padding-bottom: 76px; }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .app-card { transition: none; }
+    .lineup-icon, .lineup-more .chev { transition: none; }
     .checkmark.animate, .checkmark.animate .checkmark__circle, .checkmark.animate .checkmark__check { animation: none; }
 }
 
