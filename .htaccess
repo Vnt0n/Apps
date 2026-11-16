@@ -1,6 +1,10 @@
 RewriteEngine On
 RewriteBase /
 
+# Fichiers et dossiers cachés (.git, .gitignore, .DS_Store, .claude…) : introuvables (404).
+# .well-known reste accessible (certificats SSL, etc.).
+RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
+
 # L'ancienne page canonique /apps vit désormais à la racine
 RewriteRule ^apps/?$ / [L,R=301]
 
