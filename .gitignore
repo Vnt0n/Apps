@@ -1,4 +1,8 @@
 .DS_Store
-test-manager/
 
+# Fil'o : pas encore publiée (bloc en commentaire sur la page d'accueil).
 filo/
+
+# Aucun secret dans ce dépôt ; si un jour il en faut, ils restent hors de git.
+.env
+.env.*

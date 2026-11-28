@@ -1,0 +1,20 @@
+# .htaccess à placer à la racine de vnton.xyz (hébergement web Hostinger, public_html), sous le nom
+# « .htaccess », en attendant le mini-site. Le site des apps vit désormais sur https://apps.vnton.xyz.
+# Le jour du mini-site, il devra garder les redirections /apps/… : liens donnés à l'App Store.
+
+RewriteEngine On
+RewriteBase /
+
+# Anciennes pages des apps (liens App Store, politiques de confidentialité…) : redirection permanente.
+# /apps/piksy/privacy.html → https://apps.vnton.xyz/piksy/privacy.html
+RewriteRule ^apps(?:/(.*))?$ https://apps.vnton.xyz/$1 [R=301,L]
+
+# Lien court vers les dons
+RewriteRule ^donate/?$ https://apps.vnton.xyz/donate/ [R=301,L]
+
+# Pages en préparation (non versionnées dans le dépôt)
+RewriteRule ^filo(/.*)?$ https://apps.vnton.xyz/filo$1 [R=301,L]
+
+# Page d'accueil : redirection TEMPORAIRE (302) tant que le nouveau site de vnton.xyz n'existe pas.
+# Supprimer cette règle le jour où vnton.xyz a son propre contenu.
+RewriteRule ^$ https://apps.vnton.xyz/ [R=302,L]

@@ -1,0 +1,6 @@
+# Build context = only what the image needs: the Dockerfile copies site/ and deploy/site/Caddyfile.
+*
+!site/
+!deploy/site/Caddyfile
+**/.DS_Store
+**/.*

@@ -1,0 +1,40 @@
+# Caddy du conteneur : sert les fichiers de site/ (copiés dans /srv), derrière le Caddy du VPS.
+# Aucun code n'est exécuté côté serveur : uniquement des fichiers, en lecture seule.
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+:8080 {
+	root * /srv
+
+	# Ni indexation ni exploitation par une IA, sur chaque réponse (pages, images, redirections, erreurs).
+	header X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai"
+
+	# Robots d'IA et aspirateurs connus (User-Agent) : refusés partout sauf /robots.txt, comme pour les jeux.
+	# Les moteurs de recherche classiques ne sont pas bloqués ici : robots.txt et X-Robots-Tag leur
+	# interdisent déjà l'indexation. ⚠️ Même liste que site/robots.txt : garder les deux en phase.
+	@robot_ia {
+		header_regexp User-Agent (?i)(GPTBot|ChatGPT-User|OAI-SearchBot|CCBot|anthropic-ai|ClaudeBot|Claude-Web|Claude-User|Claude-SearchBot|Google-Extended|GoogleOther|PerplexityBot|Perplexity-User|cohere-ai|cohere-training-data-crawler|Meta-ExternalAgent|Meta-ExternalFetcher|FacebookBot|Applebot-Extended|Bytespider|Amazonbot|Diffbot|YouBot|Omgilibot|ImagesiftBot|PetalBot|Timpibot|DuckAssistBot|MistralAI-User|AI2Bot|Ai2Bot-Dolma|img2dataset|FriendlyCrawler|Scrapy)
+		not path /robots.txt
+	}
+	route @robot_ia {
+		respond 403
+	}
+
+	# Les pages vivaient sous /apps/… (liens donnés à l'App Store) : redirection permanente vers la racine.
+	redir /apps / permanent
+	@ancien path_regexp ancien ^/apps(/.*)$
+	redir @ancien {re.ancien.1} permanent
+
+	# Pages sans extension : /piksy/privacy → /piksy/privacy.html, si ce fichier existe.
+	try_files {path} {path}.html
+
+	# Fichiers et dossiers cachés : introuvables (l'image n'en contient aucun ; par précaution).
+	@cache path_regexp cache /\.
+	respond @cache 404
+
+	# Pas de liste des fichiers d'un dossier : sans index.html, il répond 404.
+	file_server
+}

@@ -686,87 +686,19 @@ body.has-tip-bar { padding-bottom: 76px; }
     .hero-icons img { transition: none; }
 }
 
-/* ---------- Contact form ---------- */
+/* ---------- Contact ---------- */
 
 .contact-card {
     max-width: 520px;
     margin: 0 auto;
+    text-align: center;
     background: var(--bg-elev);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: clamp(24px, 4vw, 36px);
     box-shadow: var(--shadow);
 }
-
-.form-group { margin-bottom: 18px; }
-
-.form-group label {
-    display: block;
-    margin-bottom: 7px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--text-secondary);
-}
-
-.form-group input,
-.form-group textarea,
-.styled-select {
-    width: 100%;
-    padding: 12px 14px;
-    font-family: inherit;
-    font-size: 1rem;
-    color: var(--text);
-    background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.form-group input:focus,
-.form-group textarea:focus,
-.styled-select:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
-}
-
-.form-group textarea { resize: vertical; min-height: 120px; }
-
-.styled-select {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    cursor: pointer;
-    background-image: url('data:image/svg+xml;utf8,<svg fill="%236e6e73" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    padding-right: 40px;
-}
-
-.form-group .btn { width: 100%; margin-top: 4px; }
-
-.g-recaptcha { margin: 4px 0 18px; }
-
-/* form success state */
-#messageContainer {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 40px 0;
-}
-#messageContainer h3 { font-size: 1.4rem; font-weight: 600; margin-top: 8px; }
-
-.server-error {
-    background: color-mix(in srgb, #ff3b30 12%, transparent);
-    border: 1px solid color-mix(in srgb, #ff3b30 40%, transparent);
-    color: #ff453a;
-    padding: 10px 12px;
-    margin-top: 12px;
-    border-radius: var(--radius-sm);
-    font-size: 0.85rem;
-}
+.contact-card p { color: var(--text-secondary); margin: 0 0 20px; }
 
 /* ---------- App detail page ---------- */
 
@@ -982,48 +914,9 @@ body.has-tip-bar { padding-bottom: 76px; }
     body { font-size: 16px; }
 }
 
-/* ---------- Checkmark animation (form success) ---------- */
-
-.checkmark {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    display: block;
-    stroke-width: 2;
-    stroke: #fff;
-    stroke-miterlimit: 10;
-    box-shadow: inset 0 0 0 #34c759;
-}
-.checkmark.animate {
-    animation: fill 0.4s ease-in-out 0.4s forwards, scale 0.3s ease-in-out 0.9s both;
-}
-.checkmark__circle {
-    stroke-dasharray: 166;
-    stroke-dashoffset: 166;
-    stroke-width: 2;
-    stroke-miterlimit: 10;
-    stroke: #34c759;
-    fill: none;
-}
-.checkmark.animate .checkmark__circle {
-    animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
-}
-.checkmark__check {
-    transform-origin: 50% 50%;
-    stroke-dasharray: 48;
-    stroke-dashoffset: 48;
-}
-.checkmark.animate .checkmark__check {
-    animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
-}
-@keyframes stroke { 100% { stroke-dashoffset: 0; } }
-@keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
-@keyframes fill { 100% { box-shadow: inset 0 0 0 40px #34c759; } }
-
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .lineup-icon, .lineup-more .chev { transition: none; }
-    .checkmark.animate, .checkmark.animate .checkmark__circle, .checkmark.animate .checkmark__check { animation: none; }
 }
 
 /* =========================================================

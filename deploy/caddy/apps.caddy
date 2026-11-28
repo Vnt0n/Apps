@@ -1,0 +1,18 @@
+# Site block for the host's Caddy. Copied to /etc/caddy/ by deploy.sh, and imported once from
+# /etc/caddy/Caddyfile with the domain as argument:
+#   import apps.caddy vnton.xyz
+apps.{args[0]} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=63072000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# Static files only: the container accepts nothing but reading them.
+	@write not method GET HEAD
+	respond @write 405
+
+	reverse_proxy 127.0.0.1:8860
+}

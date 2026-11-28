@@ -1,0 +1,27 @@
+# apps.vnton.xyz : site 100 % statique servi par Caddy, dans une image sans shell (distroless).
+# Publié sur 127.0.0.1 seulement : le Caddy du VPS est le point d'entrée (deploy/caddy/apps.caddy).
+# Mac : http://localhost:8860 (deploy/test/site-local.sh)
+name: apps
+
+services:
+  site:
+    build: .
+    image: apps:latest
+    restart: unless-stopped
+    read_only: true
+    user: "65532:65532"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Seul endroit inscriptible (identifiant d'instance de Caddy), en mémoire, effacé à chaque redémarrage.
+    tmpfs:
+      - /tmp:uid=65532,gid=65532,mode=0700,size=1m
+    ports:
+      - "127.0.0.1:8860:8080"
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 32
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
