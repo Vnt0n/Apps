@@ -5,6 +5,10 @@
 RewriteEngine On
 RewriteBase /
 
+# Fichiers et dossiers cachés (.git du déploiement Hostinger…) : introuvables (404).
+# .well-known reste accessible (certificats SSL, etc.).
+RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
+
 # Anciennes pages des apps (liens App Store, politiques de confidentialité…) : redirection permanente.
 # /apps/piksy/privacy.html → https://apps.vnton.xyz/piksy/privacy.html
 RewriteRule ^apps(?:/(.*))?$ https://apps.vnton.xyz/$1 [R=301,L]
