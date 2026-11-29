@@ -186,7 +186,7 @@ docker compose up --build
 | Symptôme | Cause probable | Que faire |
 |---|---|---|
 | `deploy.sh` s'arrête sur un message ❌ rouge | lancement avec `sudo`, dossier qui n'est pas un clone | suivre le message ; lancer le script avec ton utilisateur |
-| Le conteneur redémarre en boucle | erreur dans `deploy/site/Caddyfile` | `cd ~/Apps && docker compose logs site --tail 30` |
+| Le conteneur redémarre en boucle | erreur dans `deploy/site/Caddyfile` | `cd ~/Apps && sudo docker compose logs site --tail 30` |
 | `deploy.sh` affiche un code `000` | certificat pas encore obtenu | `sudo journalctl -u caddy -n 50 --no-pager` |
-| Erreur 502 | conteneur arrêté | `docker compose ps`, puis `~/Apps/deploy.sh` |
+| Erreur 502 | conteneur arrêté | `cd ~/Apps && sudo docker compose ps`, puis `~/Apps/deploy.sh` |
 | `git pull` refuse (« not possible to fast-forward ») | fichier du dépôt modifié sur le VPS | `git status` ; ne jamais modifier sur le VPS un fichier du dépôt |

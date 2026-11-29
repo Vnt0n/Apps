@@ -3,7 +3,8 @@
 # Mise en production, SUR LE VPS (~/Apps/deploy.sh), comme ~/Outils/deploy.sh :
 # récupère le code (git pull), construit l'image, relance le conteneur, met à jour le bloc Caddy s'il a changé,
 # vérifie que le site répond, puis fait le ménage. Site 100 % statique : aucun secret, aucun fichier propre au VPS.
-# Avec ton utilisateur, sans sudo : sudo n'est demandé que pour copier le bloc Caddy quand il a changé.
+# Avec ton utilisateur, jamais `sudo ./deploy.sh` (git tournerait en root). sudo est demandé pour Docker (ton utilisateur
+# n'est pas dans le groupe docker, qui équivaut à root sans mot de passe) et pour copier le bloc Caddy quand il a changé.
 
 set -euo pipefail
 
@@ -41,11 +42,11 @@ if [ "$(git rev-parse HEAD)" != "$BEFORE" ]; then
 fi
 
 echo -e "${GREEN}🔨 Construction de l'image${NC}"
-docker compose build site
+sudo docker compose build site
 
 echo -e "${GREEN}🚀 Redémarrage${NC}"
 # Seul un conteneur dont l'image ou la config a changé est recréé. --wait : échoue s'il reste malsain.
-docker compose up -d --remove-orphans --wait
+sudo docker compose up -d --remove-orphans --wait
 
 # Bloc Caddy : /etc/caddy appartient à root, d'où sudo, seulement quand le fichier a changé.
 # Un bloc refusé par Caddy ne doit pas rester en place : au prochain démarrage (reboot), Caddy échouerait et
@@ -79,9 +80,9 @@ fi
 
 # Ménage : images du projet qu'aucun conteneur n'utilise plus (anciens builds), images sans nom,
 # cache de build de plus d'une semaine.
-docker image prune -af --filter label=com.docker.compose.project=apps > /dev/null
-docker image prune -f > /dev/null
-docker builder prune -f --filter until=168h > /dev/null
+sudo docker image prune -af --filter label=com.docker.compose.project=apps > /dev/null
+sudo docker image prune -f > /dev/null
+sudo docker builder prune -f --filter until=168h > /dev/null
 
-docker compose ps --format 'table {{.Name}}\t{{.Status}}'
+sudo docker compose ps --format 'table {{.Name}}\t{{.Status}}'
 echo -e "${GREEN}✓ Déployé.${NC}"
